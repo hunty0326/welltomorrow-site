@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /filters.html
+
+Sitemap: https://welltomorrow.netlify.app/sitemap.xml

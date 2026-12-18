@@ -1,0 +1,338 @@
+// Builds the search-engine-friendly static pages from db/catalog.csv:
+//   /p/<slug>.html            one page per product (title, description, photos, JSON-LD Product)
+//   /c/<category>.html        water, air, combo, more products, sale, best sellers
+//   /brand/<brand>.html       one page per brand
+//   sitemap.xml, robots.txt, demo-data.json, and the static header/footer/SEO tags in index.html + filters.html
+// Netlify runs this on every deploy (see netlify.toml). Run locally with: node scripts/build-site.js
+const fs = require("fs");
+const path = require("path");
+const { loadCatalog } = require("./csv");
+const WT = require("../public/layout.js");
+const { STORE, TYPES, esc, slugify, money, onSale, isAmazon, productHref, brandHref, typeHref, cardHTML, placeholderPic } = WT;
+
+const ROOT = path.join(__dirname, "..");
+const PUB = path.join(ROOT, "public");
+const SITE = (process.env.SITE_URL || process.env.URL || "https://welltomorrow.netlify.app").replace(/\/$/, "");
+const TODAY = new Date().toISOString().slice(0, 10);
+
+// ---------- Load catalog ----------
+const { filters, models, links } = loadCatalog(path.join(ROOT, "db", "catalog.csv"));
+const n = (v) => (v === "" || v == null || isNaN(Number(v)) ? null : Number(v));
+const items = [...filters.values()].map((f) => ({
+  partNumber: f.part, type: f.type, brand: f.brand, name: f.name || f.part,
+  price: n(f.price), salePrice: n(f.sale),
+  packs: f.packs.split("|").map((x) => x.split(":")).filter(([a, b]) => a && b).map(([a, b]) => ({ size: +a, price: +b })),
+  inStock: f.inStock, popular: f.popular, sortOrder: f.sort, productUrl: f.url || null, imageUrl: f.image || null,
+  slug: f.slug || slugify(f.name || f.part), description: f.description, bullets: f.bullets, gallery: f.gallery.length ? f.gallery : f.image ? [f.image] : [],
+  upc: f.upc, extPrice: n(f.extPrice), aliases: [...f.aliases],
+  models: links.filter(([, p]) => p === f.part).map(([m]) => ({ brand: models.get(m), model: m })),
+}));
+const byFeatured = (a, b) => a.sortOrder - b.sortOrder || b.popular - a.popular || a.name.localeCompare(b.name);
+const brands = [...new Set(items.filter((f) => f.type !== "other" && f.brand).map((f) => f.brand))].sort();
+
+// ---------- Shared page pieces ----------
+const abs = (u) => (u && u.startsWith("/") && !u.startsWith("//") ? SITE + u : u);
+const clip = (s, len = 155) => { s = String(s || "").replace(/\s+/g, " ").trim(); return s.length <= len ? s : s.slice(0, s.lastIndexOf(" ", len - 1)) + "…"; };
+const ld = (o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`;
+const FONTS = `<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">`;
+
+function seoTags({ title, description, url, image, type = "website", robots }) {
+  return `<link rel="canonical" href="${esc(SITE + url)}">
+<meta property="og:site_name" content="${esc(STORE.name)}">
+<meta property="og:type" content="${type}">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:url" content="${esc(SITE + url)}">
+<meta property="og:image" content="${esc(abs(image || "/img/og.png"))}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(title)}">
+<meta name="twitter:description" content="${esc(description)}">
+<meta name="twitter:image" content="${esc(abs(image || "/img/og.png"))}">${robots ? `\n<meta name="robots" content="${robots}">` : ""}`;
+}
+
+function page({ title, description, url, image, type, head = "", current = "", body, scripts = "" }) {
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(description)}">
+${seoTags({ title, description, url, image, type })}
+${FONTS}
+<link rel="icon" href="/img/favicon.png">
+<link rel="stylesheet" href="/styles.css">
+${head}
+</head>
+<body>
+<header id="site-head" class="site-head">${WT.headerHTML({ current })}</header>
+${body}
+<footer id="site-foot" class="site-foot">${WT.footerHTML(brands)}</footer>
+<script src="/layout.js"></script>
+<script src="/app.js"></script>
+${scripts}
+</body>
+</html>
+`;
+}
+
+const crumbs = (trail) => `<nav class="crumbs" aria-label="Breadcrumb">${trail.map(([label, href], i) =>
+  i === trail.length - 1 ? `<span class="here">${esc(label)}</span>` : `<a href="${href}">${esc(label)}</a><span>/</span>`).join("")}</nav>`;
+const crumbsLD = (trail) => ({ "@context": "https://schema.org", "@type": "BreadcrumbList",
+  itemListElement: trail.map(([name, href], i) => ({ "@type": "ListItem", position: i + 1, name, item: SITE + href })) });
+
+// ---------- Product pages ----------
+const PRODUCT_CSS = `<style>
+  .prod { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; margin-top: 18px; align-items: start; }
+  .gallery .main { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); aspect-ratio: 1; display: grid; place-items: center; padding: 28px; position: relative; }
+  .gallery .main img, .gallery .main svg { max-height: 100%; width: auto; max-width: 100%; }
+  .thumbs { display: flex; gap: 8px; margin-top: 10px; overflow-x: auto; padding-bottom: 4px; }
+  .thumbs button { flex: 0 0 68px; height: 68px; border: 2px solid var(--line); border-radius: 8px; background: #fff; padding: 4px; cursor: pointer; }
+  .thumbs button[aria-current="true"] { border-color: var(--teal); }
+  .thumbs img { width: 100%; height: 100%; object-fit: contain; }
+  .buy { display: grid; gap: 14px; }
+  .buy h1 { font-size: clamp(24px, 3vw, 32px); line-height: 1.2; }
+  .buy .meta { color: var(--muted); }
+  .buy .price b { font-size: 30px; }
+  .buy .chips .chip { min-height: 42px; padding: 0 18px; font-size: 15px; }
+  .buy .btn { min-height: 52px; font-size: 17px; }
+  .buy .lead { margin: 0; color: #2a3b4b; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { background: var(--tile); border-radius: 6px; padding: 4px 10px; font-size: 14px; }
+  .info { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 24px; margin-top: 32px; align-items: start; }
+  .box { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+  .box h2 { font-size: 22px; margin-bottom: 12px; }
+  .box ul.bul { margin: 0; padding-left: 20px; display: grid; gap: 8px; }
+  .box p { margin: 0 0 10px; }
+  .specs { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .specs th, .specs td { text-align: left; padding: 8px 4px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .specs th { color: var(--muted); font-weight: 600; width: 40%; }
+  .fit-head { display: flex; justify-content: space-between; gap: 16px; align-items: center; flex-wrap: wrap; margin-bottom: 10px; }
+  .models { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr)); gap: 0 18px; margin: 0; padding: 0; list-style: none; }
+  .models li { padding: 9px 2px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 8px; }
+  .models li span { color: var(--muted); font-size: 14px; }
+  .models li.hit { background: #e3f6fb; font-weight: 600; padding-left: 8px; border-radius: 4px; }
+  .related h2 { font-size: 24px; margin: 40px 0 16px; }
+  @media (max-width: 860px) { .prod, .info { grid-template-columns: 1fr; } }
+</style>`;
+
+function productPage(f) {
+  const typeInfo = TYPES[f.type] || TYPES.water;
+  const url = productHref(f);
+  const trail = [["Home", "/"], [typeInfo.name, typeHref(f.type)], [f.partNumber, url]];
+  const packs = f.packs.length ? f.packs : f.price != null ? [{ size: 1, price: onSale(f) ? f.salePrice : f.price }] : [];
+  const first = packs[0];
+  const amazon = isAmazon(f);
+  const fitsBrand = f.type === "other" ? "" : f.brand ? ` · for ${esc(f.brand)} refrigerators` : "";
+  const desc = clip(`${f.name}. ${f.description}`, 158);
+  const title = clip(`${f.name}`, 62).replace(/…$/, "").replace(/[\s,–\-(/]+$/, "") + ` | ${STORE.name}`;
+  const gallery = f.gallery.length ? f.gallery : [];
+  const sameAs = items.filter((x) => x !== f && (x.brand === f.brand || x.type === f.type) && x.type === f.type).sort(byFeatured)
+    .sort((a, b) => (b.brand === f.brand) - (a.brand === f.brand)).slice(0, 4);
+
+  // JSON-LD Product
+  const offerPrice = first ? first.price : amazon ? f.extPrice : null;
+  const product = {
+    "@context": "https://schema.org", "@type": "Product", name: f.name, sku: f.partNumber, mpn: f.partNumber,
+    description: clip(f.description || f.name, 500), image: gallery.slice(0, 6).map(abs),
+    brand: { "@type": "Brand", name: amazon || /compatible/i.test(f.name) ? STORE.name : f.brand || STORE.name },
+    ...(f.upc ? { gtin12: f.upc.replace(/^0(?=\d{12}$)/, "") } : {}),
+    ...(offerPrice != null ? { offers: {
+      "@type": "Offer", url: amazon ? f.productUrl : SITE + url, priceCurrency: amazon && !first ? "CAD" : STORE.currency,
+      price: offerPrice.toFixed(2), availability: f.inStock ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
+      itemCondition: "https://schema.org/NewCondition", seller: { "@type": "Organization", name: amazon ? "Amazon.ca" : STORE.name } } } : {}),
+  };
+
+  const specs = [
+    ["Part number", f.partNumber], ["Type", typeInfo.short.replace(/s$/, "")], f.brand && ["For", f.type === "other" ? f.brand : `${f.brand} refrigerators`],
+    f.aliases.length && ["Also replaces", f.aliases.join(", ")], packs.length > 1 && ["Pack options", packs.map((p) => `${p.size} pack`).join(", ")],
+    f.upc && ["UPC", f.upc], ["Sold on", amazon ? "Amazon.ca" : "filterappliance.shop"],
+  ].filter(Boolean);
+
+  const body = `<main class="wrap">
+  ${crumbs(trail)}
+  <div class="prod">
+    <div class="gallery">
+      <div class="main">${gallery[0] ? `<img id="mainImg" src="${esc(gallery[0])}" alt="${esc(f.name)}" width="600" height="600">` : placeholderPic(f.type)}
+        ${onSale(f) ? '<span class="badge">Sale</span>' : ""}</div>
+      ${gallery.length > 1 ? `<div class="thumbs" role="group" aria-label="Product photos">${gallery.map((g, i) =>
+        `<button type="button" data-src="${esc(g)}" aria-label="Photo ${i + 1}" aria-current="${i === 0}"><img src="${esc(g)}" alt="" loading="lazy" width="68" height="68"></button>`).join("")}</div>` : ""}
+    </div>
+    <div class="buy">
+      <h1>${esc(f.name)}</h1>
+      <div class="meta">Part # <b>${esc(f.partNumber)}</b>${fitsBrand}</div>
+      <div class="price">${WT.priceHTML(f, first)}</div>
+      ${packs.length > 1 ? `<div class="chips" role="group" aria-label="Pack size">${packs.map((p, i) =>
+        `<button type="button" class="chip" data-price="${p.price}" aria-pressed="${i === 0}">${p.size} Pack</button>`).join("")}</div>` : ""}
+      <div class="stock${f.inStock ? "" : " out"}">${f.inStock ? "In stock, ready to ship" : "Out of stock"}</div>
+      ${f.productUrl ? `<a class="btn" href="${esc(f.productUrl)}" rel="${amazon ? "nofollow noopener" : "noopener"}">${amazon ? "Buy on Amazon.ca" : f.inStock ? "Add to cart" : "View in store"}</a>`
+        : `<a class="btn" href="#contact">Contact us to order</a>`}
+      ${f.description ? `<p class="lead">${esc(clip(f.description, 320))}</p>` : ""}
+      ${f.aliases.length ? `<div><h2 style="font-family:var(--body);font-size:15px;margin-bottom:8px">Also replaces</h2>
+        <div class="tags">${f.aliases.map((a) => `<span class="tag">${esc(a)}</span>`).join("")}</div></div>` : ""}
+      <p class="stock">Not sure it fits? <a class="link" href="#" data-help>Find your model or part number</a>.</p>
+    </div>
+  </div>
+
+  <div class="info">
+    <section class="box" aria-labelledby="aboutTitle">
+      <h2 id="aboutTitle">About this ${esc(typeInfo.short.replace(/s$/, "").toLowerCase())}</h2>
+      ${f.bullets.length ? `<ul class="bul">${f.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>` : ""}
+      ${f.description ? `<p style="margin-top:${f.bullets.length ? 14 : 0}px">${esc(f.description)}</p>` : ""}
+    </section>
+    <section class="box" aria-labelledby="specTitle">
+      <h2 id="specTitle">Details</h2>
+      <table class="specs">${specs.map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}</table>
+    </section>
+  </div>
+
+  ${f.models.length ? `<section class="box" style="margin-top:24px" aria-labelledby="fitTitle">
+    <div class="fit-head"><h2 id="fitTitle">Fits these models</h2>
+      <input class="field" id="mq" placeholder="Check your model number" autocomplete="off" aria-label="Check your model number" style="max-width:300px"></div>
+    <p class="stock" id="mMsg" aria-live="polite">${f.models.length} compatible model${f.models.length === 1 ? "" : "s"}</p>
+    <ul class="models" id="models">${f.models.map((m) => `<li data-k="${esc(WT.normKey(m.model))}">${esc(m.model)}<span>${esc(m.brand || "")}</span></li>`).join("")}</ul>
+  </section>` : ""}
+
+  ${sameAs.length ? `<section class="related"><h2>You might also need</h2><div class="grid">${sameAs.map(cardHTML).join("")}</div></section>` : ""}
+</main>`;
+
+  const scripts = `<script>
+{
+  const main = document.getElementById("mainImg");
+  document.querySelectorAll(".thumbs button").forEach((b) => b.addEventListener("click", () => {
+    if (main) main.src = b.dataset.src;
+    document.querySelectorAll(".thumbs button").forEach((x) => x.setAttribute("aria-current", String(x === b)));
+  }));
+  const mq = document.getElementById("mq");
+  if (mq) mq.addEventListener("input", () => {
+    const k = WT.normKey(mq.value), lis = [...document.querySelectorAll("#models li")];
+    let shown = 0, exact = false;
+    lis.forEach((li) => { const ok = !k || li.dataset.k.startsWith(k); li.hidden = !ok; shown += ok; const ex = k && li.dataset.k === k; li.classList.toggle("hit", !!ex); exact ||= ex; });
+    document.getElementById("mMsg").textContent = !k ? lis.length + " compatible models" : exact ? "Good news: this filter fits that model."
+      : shown ? shown + " models start with that" : "That model isn't on our list for this filter. Search it at the top to see what fits.";
+  });
+}
+</script>`;
+  return page({ title, description: desc, url, image: gallery[0], type: "product", current: f.type,
+    head: PRODUCT_CSS + "\n" + ld(product) + "\n" + ld(crumbsLD(trail)), body, scripts });
+}
+
+// ---------- Listing pages (category / brand) ----------
+const LIST_CSS = `<style>
+  .page-title { font-size: clamp(30px, 4vw, 40px); margin-top: 14px; }
+  .intro { color: var(--muted); max-width: 70ch; margin: 12px 0 0; }
+  .list-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin: 22px 0 14px; }
+  .list-bar .count { color: var(--muted); }
+  .pills { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; }
+  .pills a { border: 1.5px solid var(--line); border-radius: 999px; padding: 7px 14px; text-decoration: none; font-size: 14px; background: #fff; }
+  .pills a:hover { border-color: var(--teal); }
+  .seo-text { margin-top: 40px; max-width: 80ch; color: #2a3b4b; }
+  .seo-text h2 { font-size: 22px; margin-bottom: 8px; }
+</style>`;
+
+function listPage({ url, h1, intro, list, current = "", trail, about = "", pills = "", searchLink }) {
+  const title = `${h1} | ${STORE.name}`;
+  const itemList = { "@context": "https://schema.org", "@type": "ItemList", name: h1,
+    itemListElement: list.map((f, i) => ({ "@type": "ListItem", position: i + 1, url: SITE + productHref(f), name: f.name })) };
+  const body = `<main class="wrap">
+  ${crumbs(trail)}
+  <h1 class="page-title">${esc(h1)}</h1>
+  <p class="intro">${esc(intro)}</p>
+  ${pills}
+  <div class="list-bar"><span class="count">${list.length} product${list.length === 1 ? "" : "s"}</span>
+    ${searchLink ? `<a class="link" href="${searchLink}">Filter and sort these results</a>` : ""}</div>
+  <div class="grid">${list.map(cardHTML).join("") || '<div class="empty">Nothing here right now.</div>'}</div>
+  ${about ? `<section class="seo-text">${about}</section>` : ""}
+</main>`;
+  return page({ title, description: clip(`${intro} ${list.length} products from ${STORE.name}.`), url,
+    image: list.find((f) => f.imageUrl)?.imageUrl, current, head: LIST_CSS + "\n" + ld(itemList) + "\n" + ld(crumbsLD(trail)), body });
+}
+
+const brandPills = (list) => {
+  const bs = [...new Set(list.map((f) => f.brand).filter(Boolean))].sort();
+  return bs.length > 1 ? `<div class="pills">${bs.map((b) => `<a href="${brandHref(b)}">${esc(b)}</a>`).join("")}</div>` : "";
+};
+
+// ---------- Write everything ----------
+function write(rel, html) {
+  const p = path.join(PUB, rel);
+  fs.mkdirSync(path.dirname(p), { recursive: true });
+  fs.writeFileSync(p, html);
+}
+for (const dir of ["p", "c", "brand"]) fs.rmSync(path.join(PUB, dir), { recursive: true, force: true });
+
+const urls = [["/", "1.0"]];
+for (const f of items) { write(productHref(f).slice(1), productPage(f)); urls.push([productHref(f), "0.8"]); }
+
+for (const [t, info] of Object.entries(TYPES)) {
+  const list = items.filter((f) => f.type === t).sort(byFeatured);
+  const url = typeHref(t);
+  write(url.slice(1), listPage({ url, h1: info.name, intro: info.intro, list, current: t, trail: [["Home", "/"], [info.name, url]],
+    pills: brandPills(list), searchLink: `/filters.html?type=${t}`,
+    about: t === "water" ? `<h2>How often should you change a refrigerator water filter?</h2><p>Most refrigerator water filters are rated for about six months or a set number of gallons, whichever comes first. Change it sooner if the water flow slows down or the water starts to taste or smell off. Search your fridge model or the number printed on your old filter to find the right replacement.</p>`
+      : t === "air" ? `<h2>Why replace your refrigerator air filter?</h2><p>A refrigerator air filter uses activated carbon to absorb food odors so smells don't spread between foods. Most are changed every six months, often at the same time as the water filter.</p>` : "" }));
+  urls.push([url, "0.9"]);
+}
+const saleList = items.filter(onSale).sort((a, b) => (1 - b.salePrice / b.price) - (1 - a.salePrice / a.price));
+write("c/sale.html", listPage({ url: "/c/sale.html", h1: "Refrigerator Filters on Sale", intro: "Water and air filters that are on sale right now.",
+  list: saleList, current: "sale", trail: [["Home", "/"], ["Sale", "/c/sale.html"]], pills: brandPills(saleList), searchLink: "/filters.html?sale=1" }));
+const best = items.filter((f) => f.popular).sort(byFeatured);
+write("c/best-sellers.html", listPage({ url: "/c/best-sellers.html", h1: "Best-Selling Refrigerator Filters", intro: "The replacement filters our customers reorder most.",
+  list: best, trail: [["Home", "/"], ["Best sellers", "/c/best-sellers.html"]], searchLink: "/filters.html?popular=1" }));
+urls.push(["/c/sale.html", "0.8"], ["/c/best-sellers.html", "0.8"]);
+
+for (const b of brands) {
+  const list = items.filter((f) => f.type !== "other" && (f.brand === b || f.models.some((m) => m.brand === b))).sort(byFeatured);
+  const url = brandHref(b);
+  write(url.slice(1), listPage({ url, h1: `${b} Refrigerator Filters`, intro: `Replacement water and air filters for ${b} refrigerators. Search your ${b} model number or the part number on your old filter to find the exact match.`,
+    list, trail: [["Home", "/"], [`${b} filters`, url]], searchLink: `/filters.html?brand=${encodeURIComponent(b)}`,
+    about: `<h2>Finding the right ${esc(b)} filter</h2><p>Your ${esc(b)} model number is on a sticker inside the fresh food compartment, usually on the upper side wall or ceiling. The filter part number is printed on the old filter. Either number works in the search box at the top of this page.</p>` }));
+  urls.push([url, "0.7"]);
+}
+
+// Sitemap + robots
+write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map(([u, pr]) => `  <url><loc>${esc(SITE + u)}</loc><lastmod>${TODAY}</lastmod><priority>${pr}</priority></url>`).join("\n")}
+</urlset>
+`);
+write("robots.txt", `User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /filters.html
+
+Sitemap: ${SITE}/sitemap.xml
+`);
+
+// Home + search page: static header/footer and SEO tags between markers
+const inject = (html, name, content) => html.replace(new RegExp(`<!--${name}:start-->[\\s\\S]*?<!--${name}:end-->`), `<!--${name}:start-->${content}<!--${name}:end-->`);
+const homeDesc = "Find the right refrigerator water or air filter in seconds. Search by fridge model or filter part number for LG, Samsung, GE, Frigidaire, Kenmore, Bosch, Sub-Zero and more.";
+let home = fs.readFileSync(path.join(PUB, "index.html"), "utf8");
+home = inject(home, "SEO", "\n" + seoTags({ title: `${STORE.name} | Replacement Refrigerator Filters`, description: homeDesc, url: "/" }) + "\n" +
+  ld({ "@context": "https://schema.org", "@type": "Organization", name: STORE.name, url: SITE + "/", logo: SITE + STORE.logo }) + "\n" +
+  ld({ "@context": "https://schema.org", "@type": "WebSite", name: STORE.name, url: SITE + "/",
+    potentialAction: { "@type": "SearchAction", target: `${SITE}/filters.html?q={search_term_string}`, "query-input": "required name=search_term_string" } }) + "\n");
+home = inject(home, "HEADER", WT.headerHTML());
+home = inject(home, "FOOTER", WT.footerHTML(brands));
+// crawlable product links for browsers without JS
+home = inject(home, "LINKS", `<nav aria-label="All products" class="all-links"><h2>All filters</h2><ul>${[...items].sort((a, b) => a.name.localeCompare(b.name))
+  .map((f) => `<li><a href="${productHref(f)}">${esc(f.name)}</a></li>`).join("")}</ul></nav>`);
+home = home.replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(homeDesc)}">`);
+fs.writeFileSync(path.join(PUB, "index.html"), home);
+
+let search = fs.readFileSync(path.join(PUB, "filters.html"), "utf8");
+search = inject(search, "SEO", "\n" + seoTags({ title: `Search filters | ${STORE.name}`, description: "Search refrigerator water and air filters by fridge model or filter part number.", url: "/filters.html", robots: "noindex, follow" }).replace(/\n<meta name="robots"[^>]*>/, "") + "\n");
+search = inject(search, "HEADER", WT.headerHTML());
+search = inject(search, "FOOTER", WT.footerHTML(brands));
+fs.writeFileSync(path.join(PUB, "filters.html"), search);
+
+// Saved copy for local preview
+execDemo();
+function execDemo() {
+  const demo = items.map(({ description, bullets, gallery, upc, ...rest }) => rest);
+  fs.writeFileSync(path.join(PUB, "demo-data.json"), JSON.stringify(demo, null, 1));
+}
+
+console.log(`Built ${items.length} product pages, ${Object.keys(TYPES).length + 2} category pages, ${brands.length} brand pages, sitemap (${urls.length} URLs) for ${SITE}`);

@@ -1,0 +1,14 @@
+{
+  "name": "fridge-filter-finder",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Search fridge model or water filter part number. Netlify + Azure SQL.",
+  "scripts": {
+    "build": "node scripts/build-site.js",
+    "import": "node scripts/import-csv.js",
+    "setup-sql": "node scripts/csv-to-setup.js db/catalog.csv > db/setup-all.sql"
+  },
+  "dependencies": {
+    "mssql": "^11.0.1"
+  }
+}
