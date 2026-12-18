@@ -200,6 +200,7 @@ document.addEventListener("click", (e) => {
   const qty = Math.max(1, Math.min(20, Number.parseInt(qtyEl?.value, 10) || 1));
   const pack = Number(b.dataset.pack) || 1;
   Cart.add({ part: b.dataset.add, pack, qty, price: Number(b.dataset.price), name: b.dataset.name, image: b.dataset.image || "", href: b.dataset.href });
+  try { window.gtag?.("event", "add_to_cart", { currency: "CAD", value: Number(b.dataset.price) * qty, items: [{ item_id: b.dataset.add, item_name: b.dataset.name, price: Number(b.dataset.price), quantity: qty }] }); } catch {}
   b.classList.add("added");
   const label = b.textContent;
   b.textContent = "Added ✓";

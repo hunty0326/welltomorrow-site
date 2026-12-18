@@ -103,6 +103,7 @@
       if (!type.includes("json")) throw new Error("Checkout works on the live site only.");
       const body = await r.json();
       if (!r.ok || !body.url) throw new Error(body.error || "Checkout couldn't start. Please try again.");
+      try { window.gtag?.("event", "begin_checkout", { currency: "CAD", value: Cart.read().reduce((t, i) => t + i.price * i.qty, 0) }); } catch {}
       location.href = body.url;
       return;
     } catch (err) {

@@ -21,6 +21,14 @@
       return;
     }
     Cart.clear();
+    try {
+      if (window.gtag && !sessionStorage.getItem("wt-conv-" + id)) {
+        const ev = { transaction_id: o.orderNumber || id, value: o.subtotal, currency: o.currency, tax: o.tax, shipping: o.shipping };
+        gtag("event", "purchase", ev);
+        if (window.WT_ADS?.purchase) gtag("event", "conversion", { send_to: WT_ADS.purchase, ...ev });
+        sessionStorage.setItem("wt-conv-" + id, "1");
+      }
+    } catch {}
     root.innerHTML = `<div class="check" aria-hidden="true">✓</div>
       <h1>Thanks for your order!</h1>
       <p>${o.orderNumber ? `Your order number is <b>${esc(o.orderNumber)}</b>.` : `Your payment went through. <span class="stock">Getting your order number…</span>`}

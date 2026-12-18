@@ -38,8 +38,20 @@ const FONTS = `<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">`;
 
+// Google tag (Ads / Analytics) and Search Console, switched on by Netlify environment variables:
+//   GOOGLE_TAG_ID              e.g. AW-123456789 or G-ABC123 (more than one: comma separated)
+//   GOOGLE_ADS_PURCHASE        e.g. AW-123456789/AbCdEfGh  (the purchase conversion's "send to")
+//   GOOGLE_SITE_VERIFICATION   Search Console HTML-tag code (not needed if verified by DNS)
+const GTAG_IDS = (process.env.GOOGLE_TAG_ID || "").split(",").map((x) => x.trim()).filter((x) => /^(AW|G|GT)-[A-Z0-9-]+$/i.test(x));
+const ADS_PURCHASE = /^AW-\d+\/[\w-]+$/.test(process.env.GOOGLE_ADS_PURCHASE || "") ? process.env.GOOGLE_ADS_PURCHASE : "";
+const SITE_VERIFY = /^[\w-]{10,100}$/.test(process.env.GOOGLE_SITE_VERIFICATION || "") ? process.env.GOOGLE_SITE_VERIFICATION : "";
+const GTAG = (GTAG_IDS.length ? `
+<script async src="https://www.googletagmanager.com/gtag/js?id=${GTAG_IDS[0]}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());${GTAG_IDS.map((id) => `gtag("config",${JSON.stringify(id)});`).join("")}window.WT_ADS=${JSON.stringify({ purchase: ADS_PURCHASE })};</script>` : "")
+  + (SITE_VERIFY ? `\n<meta name="google-site-verification" content="${SITE_VERIFY}">` : "");
+
 function seoTags({ title, description, url, image, type = "website", robots }) {
-  return `<link rel="canonical" href="${esc(SITE + url)}">
+  return `${GTAG}<link rel="canonical" href="${esc(SITE + url)}">
 <meta property="og:site_name" content="${esc(STORE.name)}">
 <meta property="og:type" content="${type}">
 <meta property="og:title" content="${esc(title)}">
@@ -340,6 +352,7 @@ write("shipping.html", page({ title: `Shipping, returns and privacy | ${STORE.na
     <p>Unused filters in their original packaging can be returned within 30 days of delivery. See our full <a class="link" href="/returns.html">return policy</a>.</p>
     <h2>Privacy</h2>
     <p>When you order, we keep your name, email, phone number and shipping address so we can ship your order and contact you about it. We don't sell your information. Email us to ask what we hold about you or to have it removed.</p>
+    <p>This site uses Google advertising and analytics cookies to measure visits and the results of our ads. You can turn off ad personalization at <a class="link" href="https://adssettings.google.com" rel="noopener">adssettings.google.com</a> or block cookies in your browser.</p>
     <h2>Contact</h2>
     <p><a class="link" href="mailto:${esc(STORE.email)}">${esc(STORE.email)}</a> · ${esc(STORE.phone)}</p>
   </div>
@@ -380,6 +393,50 @@ write("returns.html", page({ title: `Return and refund policy | ${STORE.name}`, 
   </div>
 </main>` }));
 urls.push(["/returns.html", "0.3"]);
+
+// ---------- Google Merchant Center feed (Shopping ads + free listings): /google-feed.xml ----------
+{
+  const x = (v) => esc(String(v ?? "")).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "");
+  const cad = (n) => `${Number(n).toFixed(2)} CAD`;
+  const typeName = { water: "Refrigerator Water Filters", air: "Refrigerator Air Filters", combo: "Refrigerator Filter Combo Kits" };
+  const entries = items.filter((f) => sellable(f)).map((f) => {
+    const packs = WT.packsOf(f);
+    const first = packs[0];
+    const regular = f.packs?.length ? (f.price != null && first.size === 1 ? f.price : null) : f.price;
+    const compatible = /compatible|replacement for/i.test(f.name) && !/genuine/i.test(f.name);
+    const brand = compatible ? STORE.name : f.brand || STORE.name;
+    const gtin = /^\d{12,14}$/.test(String(f.upc || "")) ? f.upc : "";
+    const title = first.size > 1 ? `${f.name} (${first.size} Pack)` : f.name;
+    const imgs = [...new Set([f.imageUrl, ...(f.gallery || [])].filter(Boolean).map(abs))];
+    const onSaleNow = regular != null && first.price < regular;
+    return `  <item>
+    <g:id>${x(f.partNumber)}</g:id>
+    <g:title>${x(clip(title, 150))}</g:title>
+    <g:description>${x(clip(f.description || (f.bullets || []).join(" ") || f.name, 4900))}</g:description>
+    <g:link>${x(SITE + productHref(f))}</g:link>
+    ${imgs[0] ? `<g:image_link>${x(imgs[0])}</g:image_link>` : ""}${imgs.slice(1, 10).map((u) => `\n    <g:additional_image_link>${x(u)}</g:additional_image_link>`).join("")}
+    <g:availability>${f.inStock ? "in_stock" : "out_of_stock"}</g:availability>
+    <g:price>${cad(onSaleNow ? regular : first.price)}</g:price>${onSaleNow ? `\n    <g:sale_price>${cad(first.price)}</g:sale_price>` : ""}
+    <g:condition>new</g:condition>
+    <g:brand>${x(brand)}</g:brand>
+    <g:mpn>${x(f.partNumber)}</g:mpn>${gtin ? `\n    <g:gtin>${gtin}</g:gtin>` : compatible ? "\n    <g:identifier_exists>no</g:identifier_exists>" : ""}${first.size > 1 ? `\n    <g:multipack>${first.size}</g:multipack>` : ""}
+    <g:google_product_category>Home &amp; Garden &gt; Household Appliance Accessories &gt; Refrigerator Accessories</g:google_product_category>
+    <g:product_type>${x(typeName[f.type] || "Filters")} &gt; ${x(f.brand || "")}</g:product_type>
+    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>${cad(first.price >= STORE.freeShippingOver ? 0 : STORE.shippingFlat)}</g:price></g:shipping>
+  </item>`;
+  });
+  write("google-feed.xml", `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">
+<channel>
+  <title>${x(STORE.name)}</title>
+  <link>${x(SITE)}/</link>
+  <description>${x(STORE.name)} refrigerator filters, shipped in Canada</description>
+${entries.join("\n")}
+</channel>
+</rss>
+`);
+  console.log(`Google feed: ${entries.length} products`);
+}
 
 // Sitemap + robots
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
