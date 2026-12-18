@@ -74,6 +74,7 @@ export default async (req) => {
       payment_intent_data: { statement_descriptor_suffix: "WELLTOMORROW", metadata: { source: "shopwelltomorrow" } },
       billing_address_collection: "auto",
       metadata: { source: "shopwelltomorrow", free_shipping_over: String(SHIPPING.freeOver) },
+      custom_text: { submit: { message: `Unused filters can be returned within 30 days. [Return policy](${site}/returns.html)` } },
       success_url: `${site}/order.html?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${site}/cart.html`,
     });

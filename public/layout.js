@@ -85,7 +85,8 @@
       ${brands.length ? `<div><h3>Brands</h3><ul>${brands.map((b) => `<li><a href="${brandHref(b)}">${esc(b)} filters</a></li>`).join("")}</ul></div>` : ""}
       <div><h3>Help</h3><ul>
         <li><a href="#" data-help>Where do I find my part number?</a></li>
-        <li><a href="/shipping.html">Shipping, returns &amp; privacy</a></li>
+        <li><a href="/shipping.html">Shipping &amp; privacy</a></li>
+        <li><a href="/returns.html">Return policy</a></li>
         <li><a href="/cart.html">Your cart</a></li>
         <li><a href="/filters.html">Search all filters</a></li></ul>
         <h3 style="margin-top:16px">Contact</h3><ul>

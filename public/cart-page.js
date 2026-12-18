@@ -82,7 +82,7 @@
         <button class="btn" type="button" id="checkoutBtn"${blocked || busy ? " disabled" : ""}>${busy ? "Opening secure checkout…" : "Check out"}</button>
         <p class="secure"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
           Secure payment by Stripe · Prices in CAD</p>
-        <p class="fine">We ship within Canada. <a class="link" href="/shipping.html">Shipping &amp; returns</a></p>
+        <p class="fine">We ship within Canada. <a class="link" href="/shipping.html">Shipping</a> · <a class="link" href="/returns.html">30-day returns</a></p>
       </aside>
     </div>`;
   }

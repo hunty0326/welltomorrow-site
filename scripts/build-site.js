@@ -336,8 +336,8 @@ write("shipping.html", page({ title: `Shipping, returns and privacy | ${STORE.na
     <p>All prices are in Canadian dollars. GST, HST or PST for your province is worked out and added at checkout.</p>
     <h2>Payment</h2>
     <p>Payments are handled by Stripe. Your card number goes straight to Stripe and is never seen or stored by ${STORE.name}.</p>
-    <h2>Returns and problems with an order</h2>
-    <p>If something is wrong with your order, email <a class="link" href="mailto:${esc(STORE.email)}">${esc(STORE.email)}</a> with your order number and we'll help.</p>
+    <h2>Returns</h2>
+    <p>Unused filters in their original packaging can be returned within 30 days of delivery. See our full <a class="link" href="/returns.html">return policy</a>.</p>
     <h2>Privacy</h2>
     <p>When you order, we keep your name, email, phone number and shipping address so we can ship your order and contact you about it. We don't sell your information. Email us to ask what we hold about you or to have it removed.</p>
     <h2>Contact</h2>
@@ -345,6 +345,39 @@ write("shipping.html", page({ title: `Shipping, returns and privacy | ${STORE.na
   </div>
 </main>` }));
 urls.push(["/shipping.html", "0.3"]);
+
+const mail = `<a class="link" href="mailto:${esc(STORE.email)}">${esc(STORE.email)}</a>`;
+write("returns.html", page({ title: `Return and refund policy | ${STORE.name}`, url: "/returns.html",
+  description: `${STORE.name} accepts returns of unused filters in original packaging within 30 days of delivery. Wrong or defective items are replaced or refunded in full.`,
+  body: `<main class="wrap shop-page">
+  ${crumbs([["Home", "/"], ["Return policy", "/returns.html"]])}
+  <h1>Return and refund policy</h1>
+  <div class="prose">
+    <h2>30 days to return</h2>
+    <p>You can return a filter bought on this site within 30 days of the day it was delivered.</p>
+    <h2>What can be returned</h2>
+    <p>Filters must be new and unused, in their original packaging. Because filters touch your drinking water, we can't take back a filter that has been installed or had its seal or packaging opened, unless it arrived defective.</p>
+    <h2>Restocking fee</h2>
+    <p>A 20% restocking fee is taken off the refund for returns of items that weren't wrong or defective (for example, if you ordered the wrong part or changed your mind).</p>
+    <h2>Return shipping</h2>
+    <p>You pay the cost of sending a return back to us. If we sent the wrong item, or it arrived damaged or defective, we cover return shipping and there is no restocking fee.</p>
+    <h2>Wrong, damaged or defective items</h2>
+    <p>Email ${mail} with your order number and a photo of the item and its label. We'll send you a return authorization and then replace the item or refund it in full.</p>
+    <h2>How to start a return</h2>
+    <ol>
+      <li>Email ${mail} with your order number (it starts with WT) and the item you want to return. Please don't send anything back before we reply.</li>
+      <li>We'll reply with a return authorization number and the return address.</li>
+      <li>Pack the item securely, write the authorization number on the package, and ship it. We suggest a trackable service.</li>
+    </ol>
+    <h2>Refunds</h2>
+    <p>Once your return arrives and is checked, we process the refund within 2 to 5 business days. It goes back to the card or payment method you used. Your bank may take a few more days to show it.</p>
+    <h2>Items bought on Amazon</h2>
+    <p>Products you bought on Amazon.ca are returned through your Amazon account under Amazon's return policy.</p>
+    <h2>Questions</h2>
+    <p>${mail} · ${esc(STORE.phone)}</p>
+  </div>
+</main>` }));
+urls.push(["/returns.html", "0.3"]);
 
 // Sitemap + robots
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
