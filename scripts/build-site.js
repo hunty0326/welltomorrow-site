@@ -363,6 +363,8 @@ write("returns.html", page({ title: `Return and refund policy | ${STORE.name}`, 
     <p>You pay the cost of sending a return back to us. If we sent the wrong item, or it arrived damaged or defective, we cover return shipping and there is no restocking fee.</p>
     <h2>Wrong, damaged or defective items</h2>
     <p>Email ${mail} with your order number and a photo of the item and its label. We'll send you a return authorization and then replace the item or refund it in full.</p>
+    <h2>Leaks and water damage</h2>
+    <p>${STORE.name} does not cover damage caused by leaks. This includes water damage to your refrigerator, floors, cabinets or other property, whether the leak comes from installation, the filter housing, a seal or the filter itself. Please install filters following your refrigerator's manual and check for leaks after installing. If a filter is defective, our responsibility is limited to replacing it or refunding what you paid for it.</p>
     <h2>How to start a return</h2>
     <ol>
       <li>Email ${mail} with your order number (it starts with WT) and the item you want to return. Please don't send anything back before we reply.</li>
