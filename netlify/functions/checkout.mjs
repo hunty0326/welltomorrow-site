@@ -70,6 +70,8 @@ export default async (req) => {
       }],
       automatic_tax: { enabled: process.env.STRIPE_TAX !== "off" },
       phone_number_collection: { enabled: true },
+      // Card statements read "<shortened descriptor>* WELLTOMORROW"
+      payment_intent_data: { statement_descriptor_suffix: "WELLTOMORROW", metadata: { source: "shopwelltomorrow" } },
       billing_address_collection: "auto",
       metadata: { source: "shopwelltomorrow", free_shipping_over: String(SHIPPING.freeOver) },
       success_url: `${site}/order.html?session_id={CHECKOUT_SESSION_ID}`,
