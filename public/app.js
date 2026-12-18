@@ -38,26 +38,29 @@ async function demoApi(path, qs = {}) {
   const key = normKey(qs.q);
   if (qs.q && key.length < 2) throw Object.assign(new Error("Enter at least 2 characters of a model or part number."), { user: true });
   const starts = (v) => normKey(v).startsWith(key);
+  const words = String(qs.q || "").toLowerCase().split(/\s+/).map((w) => w.replace(/[^a-z0-9-]/g, "")).filter((w) => w.length >= 2).slice(0, 5);
   const results = demoData
     .filter((f) => !qs.part || f.partNumber === qs.part)
     .filter((f) => !qs.type || f.type === qs.type)
     .filter((f) => qs.popular !== "1" || f.popular)
     .filter((f) => !qs.brand || f.brand === qs.brand || f.models.some((m) => m.brand === qs.brand))
-    .filter((f) => !key || starts(f.partNumber) || f.aliases.some(starts) || f.models.some((m) => starts(m.model)))
+    .filter((f) => !key || starts(f.partNumber) || f.aliases.some(starts) || f.models.some((m) => starts(m.model)) || textHit(f, words))
     .map((f) => {
       let matchKind = null;
       if (key) {
         matchKind = normKey(f.partNumber) === key ? "part"
           : f.aliases.some((a) => normKey(a) === key) ? "alias"
           : f.models.some((m) => normKey(m.model) === key) ? "model"
-          : starts(f.partNumber) || f.aliases.some(starts) ? "part-partial" : "model-partial";
+          : starts(f.partNumber) || f.aliases.some(starts) ? "part-partial"
+          : f.models.some((m) => starts(m.model)) ? "model-partial" : "text";
       }
       return { ...f, matchKind, matchedModels: key ? f.models.filter((m) => starts(m.model)).map((m) => m.model) : [] };
     })
     .sort((a, b) => rank(a) - rank(b) || a.sortOrder - b.sortOrder || b.popular - a.popular || a.partNumber.localeCompare(b.partNumber));
   return { query: qs.q || "", results };
 }
-const rank = (f) => ({ part: 0, model: 1, alias: 2 }[f.matchKind] ?? 3);
+const rank = (f) => ({ part: 0, model: 1, alias: 2, "part-partial": 3, "model-partial": 3 }[f.matchKind] ?? 4) + (f.type === "other" ? 1 : 0);
+const textHit = (f, words) => words.length > 0 && words.every((w) => (f.name || "").toLowerCase().includes(w) || (f.brand || "").toLowerCase().startsWith(w));
 
 function showDemoNote() {
   if ($(".demo-note")) return;

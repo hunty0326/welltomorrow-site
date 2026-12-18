@@ -236,11 +236,16 @@
     if (q && exactModel.length) {
       const m = exactModel[0].models.find((x) => normKey(x.model) === normKey(q));
       $("#callout").innerHTML = `<div class="callout">These filters fit your <b>${esc(m?.brand || "")} ${esc(m?.model || q)}</b> refrigerator.</div>`;
-    } else if (q && all.some((f) => f.matchKind === "alias")) {
+    } else if (q && !all.some((f) => f.matchKind === "part") && all.some((f) => f.matchKind === "alias")) {
       const f = all.find((x) => x.matchKind === "alias");
       $("#callout").innerHTML = f.type === "combo"
         ? `<div class="callout"><b>${esc(q)}</b> is included in the <b>${esc(f.name || f.partNumber)}</b>.</div>`
         : `<div class="callout"><b>${esc(q)}</b> is the same filter as <b>${esc(f.partNumber)}</b>.</div>`;
+    } else if (q && all.length && all.every((f) => f.matchKind === "text")) {
+      const b = all.map((f) => f.brand).find((x) => x && x.toLowerCase() === q.toLowerCase());
+      $("#callout").innerHTML = b
+        ? `<div class="callout">Showing all <b>${esc(b)}</b> filters. Know your model or part number? Type it above for an exact match, or see the <a class="link" href="${brandHref(b)}">${esc(b)} filters page</a>.</div>`
+        : `<div class="callout">Showing filters with “<b>${esc(q)}</b>” in the name. For an exact match, search your fridge model or filter part number.</div>`;
     } else $("#callout").innerHTML = "";
   }
 

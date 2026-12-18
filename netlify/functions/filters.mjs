@@ -1,5 +1,6 @@
 // GET /api/filters
-//   ?q=LT700P        fridge model, filter part number or alias (start-of-number match, ignores dashes/spaces)
+//   ?q=LT700P        fridge model, filter part number or alias (start-of-number match, ignores dashes/spaces),
+//                    or words in the brand / product name ("LG", "water filter")
 //   &brand=LG        fridge brand or filter brand (hero dropdown)
 //   &type=water      water | air | combo | other
 //   &popular=1       only filters flagged popular
@@ -20,11 +21,18 @@ export default async (req) => {
   const popular = p.get("popular") === "1" ? 1 : 0;
 
   if (raw && key.length < 2) return json({ error: "Enter at least 2 characters of a model or part number." }, 400);
+  // Words for brand / product-name search ("LG", "water filter", "sub-zero air")
+  const words = raw.toLowerCase().split(/\s+/).map((w) => w.replace(/[^a-z0-9-]/g, "")).filter((w) => w.length >= 2).slice(0, 5);
+  const likeEsc = (w) => w.replace(/[\[%_]/g, (c) => `[${c}]`);
+  const textCond = words.length
+    ? "(" + words.map((_, i) => `(f.name LIKE '%' + @w${i} + '%' OR f.brand LIKE @w${i} + '%')`).join(" AND ") + ")"
+    : "1 = 0";
 
   try {
     const pool = await getPool();
-    const hitsRes = await pool
-      .request()
+    const req = pool.request();
+    words.forEach((w, i) => req.input(`w${i}`, sql.NVarChar(64), likeEsc(w)));
+    const hitsRes = await req
       .input("key", sql.NVarChar(64), key)
       .input("part", sql.NVarChar(64), part)
       .input("brand", sql.NVarChar(64), brand)
@@ -39,14 +47,16 @@ export default async (req) => {
             WHEN EXISTS (SELECT 1 FROM ${MODEL_JOIN} WHERE mf.filter_id = f.id AND m.model_key = @key) THEN 'model'
             WHEN f.part_key LIKE @key + '%'
               OR EXISTS (SELECT 1 FROM dbo.filter_aliases a WHERE a.filter_id = f.id AND a.alias_key LIKE @key + '%') THEN 'part-partial'
-            ELSE 'model-partial'
+            WHEN EXISTS (SELECT 1 FROM ${MODEL_JOIN} WHERE mf.filter_id = f.id AND m.model_key LIKE @key + '%') THEN 'model-partial'
+            ELSE 'text'
           END AS match_kind
         FROM dbo.filters f
         WHERE (@part = '' OR f.part_number = @part)
           AND (@key = ''
                OR f.part_key LIKE @key + '%'
                OR EXISTS (SELECT 1 FROM dbo.filter_aliases a WHERE a.filter_id = f.id AND a.alias_key LIKE @key + '%')
-               OR EXISTS (SELECT 1 FROM ${MODEL_JOIN} WHERE mf.filter_id = f.id AND m.model_key LIKE @key + '%'))
+               OR EXISTS (SELECT 1 FROM ${MODEL_JOIN} WHERE mf.filter_id = f.id AND m.model_key LIKE @key + '%')
+               OR ${textCond})
           AND (@brand = '' OR f.brand = @brand
                OR EXISTS (SELECT 1 FROM ${MODEL_JOIN} WHERE mf.filter_id = f.id AND m.brand = @brand))
           AND (@type = '' OR f.filter_type = @type)
@@ -54,6 +64,8 @@ export default async (req) => {
         ORDER BY
           CASE WHEN @key <> '' AND f.part_key = @key THEN 0 ELSE 1 END,
           CASE WHEN @key <> '' AND EXISTS (SELECT 1 FROM ${MODEL_JOIN} WHERE mf.filter_id = f.id AND m.model_key = @key) THEN 0 ELSE 1 END,
+          CASE WHEN @key <> '' AND (f.part_key LIKE @key + '%' OR EXISTS (SELECT 1 FROM dbo.filter_aliases a WHERE a.filter_id = f.id AND a.alias_key LIKE @key + '%')) THEN 0 ELSE 1 END,
+          CASE WHEN f.filter_type = 'other' THEN 1 ELSE 0 END,
           f.sort_order, f.popular DESC, f.part_number`);
 
     const hits = hitsRes.recordset;
