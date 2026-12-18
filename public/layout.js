@@ -5,11 +5,12 @@
   const STORE = {
     name: "WellTomorrow",
     logo: "/img/logo.png",
-    accountUrl: "https://filterappliance.shop/account",
-    cartUrl: "https://filterappliance.shop/cart",
+    cartUrl: "/cart.html",
     email: "FilterWorldInfo@gmail.com",   // shown under Contact
     phone: "403-615-9488",
-    currency: "USD",                        // prices from the Shopify store
+    currency: "CAD",
+    shippingFlat: 11.88,                    // must match netlify/lib/pricing.mjs
+    freeShippingOver: 60,
     tagline: "Replacement refrigerator water and air filters",
   };
 
@@ -31,6 +32,9 @@
     new Intl.NumberFormat(cur === "CAD" ? "en-CA" : "en-US", { style: "currency", currency: cur }).format(n).replace(/^CA\$/, "CA$"));
   const onSale = (f) => f.salePrice != null && f.price != null && f.salePrice < f.price;
   const isAmazon = (f) => /\/\/(www\.)?amazon\./.test(f.productUrl || "");
+  // Bought on this site (not an Amazon listing) and has a price
+  const packsOf = (f) => (f.packs?.length ? f.packs : f.price != null ? [{ size: 1, price: onSale(f) ? f.salePrice : f.price }] : []);
+  const sellable = (f) => !f.productUrl && packsOf(f).length > 0;
   const productHref = (f) => (f.slug ? `/p/${f.slug}.html` : `/filters.html?q=${encodeURIComponent(f.partNumber)}`);
   const brandHref = (b) => `/brand/${slugify(b)}.html`;
   const typeHref = (t) => `/c/${TYPES[t]?.slug || "refrigerator-water-filters"}.html`;
@@ -43,6 +47,7 @@
   function headerHTML({ q = "", current = "" } = {}) {
     const cur = (t) => (current === t ? ' aria-current="page"' : "");
     return `
+    <div class="promo">Free shipping in Canada on orders over ${money(STORE.freeShippingOver).replace(/\.00$/, "")} · Prices in CAD</div>
     <div class="wrap head-row">
       <a class="logo" href="/"><img src="${STORE.logo}" alt="${esc(STORE.name)}" width="188" height="40"></a>
       <form class="head-search" role="search" action="/filters.html">
@@ -51,8 +56,7 @@
         <button type="submit">Search</button>
       </form>
       <div class="head-icons">
-        <a class="icon-btn" href="${esc(STORE.accountUrl)}" aria-label="Account">${ICON.user}</a>
-        <a class="icon-btn" href="${esc(STORE.cartUrl)}" aria-label="Cart">${ICON.bag}</a>
+        <a class="icon-btn cart-btn" href="${esc(STORE.cartUrl)}" aria-label="Cart">${ICON.bag}<span class="cart-count" hidden>0</span></a>
       </div>
     </div>
     <nav class="nav" aria-label="Main">
@@ -81,6 +85,8 @@
       ${brands.length ? `<div><h3>Brands</h3><ul>${brands.map((b) => `<li><a href="${brandHref(b)}">${esc(b)} filters</a></li>`).join("")}</ul></div>` : ""}
       <div><h3>Help</h3><ul>
         <li><a href="#" data-help>Where do I find my part number?</a></li>
+        <li><a href="/shipping.html">Shipping, returns &amp; privacy</a></li>
+        <li><a href="/cart.html">Your cart</a></li>
         <li><a href="/filters.html">Search all filters</a></li></ul>
         <h3 style="margin-top:16px">Contact</h3><ul>
         <li><a href="mailto:${esc(STORE.email)}">${esc(STORE.email)}</a></li>
@@ -108,13 +114,21 @@
       return `<b class="now${onSale(f) ? " sale" : ""}">${money(firstPack.price)}</b>${onSale(f) && firstPack.size === 1 ? `<s>${money(f.price)}</s>` : ""}`;
     }
     if (isAmazon(f)) return f.extPrice != null
-      ? `<b class="now">${money(f.extPrice, "CAD")}</b><span class="where">on Amazon.ca</span>`
+      ? `<b class="now">${money(f.extPrice)}</b><span class="where">on Amazon.ca</span>`
       : '<span class="stock">Sold on Amazon.ca</span>';
     return "";
   }
 
+  // Add-to-cart button (site products) or a link (Amazon listings); app.js handles the click
+  function buyButton(f, packs = packsOf(f), label = "Add to cart") {
+    if (!sellable(f)) return `<a class="btn" href="${productHref(f)}">${isAmazon(f) ? "View details" : "View filter"}</a>`;
+    if (!f.inStock) return `<button class="btn" type="button" disabled>Out of stock</button>`;
+    return `<button class="btn add" type="button" data-add="${esc(f.partNumber)}" data-name="${esc(f.name || f.partNumber)}"
+      data-image="${esc(f.imageUrl || "")}" data-href="${productHref(f)}" data-pack="${packs[0].size}" data-price="${packs[0].price}">${label}</button>`;
+  }
+
   function cardHTML(f) {
-    const packs = f.packs?.length ? f.packs : f.price != null ? [{ size: 1, price: onSale(f) ? f.salePrice : f.price }] : [];
+    const packs = packsOf(f);
     const first = packs[0];
     const alt = `${f.name || f.partNumber}`;
     const matched = f.matchedModels?.length && /model/.test(f.matchKind || "")
@@ -130,16 +144,16 @@
         <div class="part">Part # ${esc(f.partNumber)}${f.aliases?.length ? ` · also ${esc(f.aliases.slice(0, 2).join(", "))}` : ""}</div>
         ${matched}
         ${packs.length > 1 ? `<div class="chips" role="group" aria-label="Pack size">${packs.map((p, i) =>
-          `<button type="button" class="chip" data-price="${p.price}" aria-pressed="${i === 0}">${p.size} Pack</button>`).join("")}</div>` : ""}
+          `<button type="button" class="chip" data-pack="${p.size}" data-price="${p.price}" aria-pressed="${i === 0}">${p.size} Pack</button>`).join("")}</div>` : ""}
         <div class="price">${priceHTML(f, first)}</div>
         <div class="stock${f.inStock ? "" : " out"}">${f.inStock ? "In stock" : "Out of stock"}</div>
-        <a class="btn" href="${productHref(f)}">View filter</a>
+        ${buyButton(f, packs)}
       </div>
     </article>`;
   }
 
-  const WT = { STORE, TYPES, esc, normKey, slugify, money, onSale, isAmazon, productHref, brandHref, typeHref,
-    headerHTML, footerHTML, placeholderPic, priceHTML, cardHTML };
+  const WT = { STORE, TYPES, esc, normKey, slugify, money, onSale, isAmazon, packsOf, sellable, productHref, brandHref, typeHref,
+    headerHTML, footerHTML, placeholderPic, priceHTML, buyButton, cardHTML };
   if (typeof module !== "undefined" && module.exports) module.exports = WT;
   else root.WT = WT;
 })(typeof window !== "undefined" ? window : globalThis);

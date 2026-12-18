@@ -2,5 +2,8 @@ User-agent: *
 Allow: /
 Disallow: /api/
 Disallow: /filters.html
+Disallow: /cart.html
+Disallow: /order.html
+Disallow: /admin/
 
 Sitemap: https://welltomorrow.netlify.app/sitemap.xml

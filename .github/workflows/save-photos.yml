@@ -1,0 +1,24 @@
+name: Save product photos
+# Copies product photos into public/img/p/ and commits them, so the site doesn't depend on another store's servers.
+on:
+  push:
+    branches: [main]
+    paths: [db/image-sources.json]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  save:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/mirror-images.js --strict
+      - name: Commit photos
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898981+github-actions[bot]@users.noreply.github.com"
+          git add public/img/p
+          git diff --cached --quiet || (git commit -m "Save product photos in the site" && git push)

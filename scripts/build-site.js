@@ -8,7 +8,7 @@ const fs = require("fs");
 const path = require("path");
 const { loadCatalog } = require("./csv");
 const WT = require("../public/layout.js");
-const { STORE, TYPES, esc, slugify, money, onSale, isAmazon, productHref, brandHref, typeHref, cardHTML, placeholderPic } = WT;
+const { STORE, TYPES, esc, slugify, money, onSale, isAmazon, sellable, productHref, brandHref, typeHref, cardHTML, placeholderPic } = WT;
 
 const ROOT = path.join(__dirname, "..");
 const PUB = path.join(ROOT, "public");
@@ -52,7 +52,7 @@ function seoTags({ title, description, url, image, type = "website", robots }) {
 <meta name="twitter:image" content="${esc(abs(image || "/img/og.png"))}">${robots ? `\n<meta name="robots" content="${robots}">` : ""}`;
 }
 
-function page({ title, description, url, image, type, head = "", current = "", body, scripts = "" }) {
+function page({ title, description, url, image, type, head = "", current = "", body, scripts = "", robots }) {
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -60,7 +60,7 @@ function page({ title, description, url, image, type, head = "", current = "", b
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
-${seoTags({ title, description, url, image, type })}
+${seoTags({ title, description, url, image, type, robots })}
 ${FONTS}
 <link rel="icon" href="/img/favicon.png">
 <link rel="stylesheet" href="/styles.css">
@@ -134,13 +134,17 @@ function productPage(f) {
 
   // JSON-LD Product
   const offerPrice = first ? first.price : amazon ? f.extPrice : null;
+  const shipRate = offerPrice != null && offerPrice >= STORE.freeShippingOver ? 0 : STORE.shippingFlat;
   const product = {
     "@context": "https://schema.org", "@type": "Product", name: f.name, sku: f.partNumber, mpn: f.partNumber,
     description: clip(f.description || f.name, 500), image: gallery.slice(0, 6).map(abs),
     brand: { "@type": "Brand", name: amazon || /compatible/i.test(f.name) ? STORE.name : f.brand || STORE.name },
     ...(f.upc ? { gtin12: f.upc.replace(/^0(?=\d{12}$)/, "") } : {}),
     ...(offerPrice != null ? { offers: {
-      "@type": "Offer", url: amazon ? f.productUrl : SITE + url, priceCurrency: amazon && !first ? "CAD" : STORE.currency,
+      "@type": "Offer", url: amazon ? f.productUrl : SITE + url, priceCurrency: STORE.currency,
+      ...(amazon ? {} : { shippingDetails: { "@type": "OfferShippingDetails",
+        shippingRate: { "@type": "MonetaryAmount", value: shipRate.toFixed(2), currency: STORE.currency },
+        shippingDestination: { "@type": "DefinedRegion", addressCountry: "CA" } } }),
       price: offerPrice.toFixed(2), availability: f.inStock ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
       itemCondition: "https://schema.org/NewCondition", seller: { "@type": "Organization", name: amazon ? "Amazon.ca" : STORE.name } } } : {}),
   };
@@ -148,7 +152,7 @@ function productPage(f) {
   const specs = [
     ["Part number", f.partNumber], ["Type", typeInfo.short.replace(/s$/, "")], f.brand && ["For", f.type === "other" ? f.brand : `${f.brand} refrigerators`],
     f.aliases.length && ["Also replaces", f.aliases.join(", ")], packs.length > 1 && ["Pack options", packs.map((p) => `${p.size} pack`).join(", ")],
-    f.upc && ["UPC", f.upc], ["Sold on", amazon ? "Amazon.ca" : "filterappliance.shop"],
+    f.upc && ["UPC", f.upc], amazon ? ["Sold on", "Amazon.ca"] : ["Sold by", STORE.name], !amazon && ["Ships to", "Canada"],
   ].filter(Boolean);
 
   const body = `<main class="wrap">
@@ -165,9 +169,13 @@ function productPage(f) {
       <div class="meta">Part # <b>${esc(f.partNumber)}</b>${fitsBrand}</div>
       <div class="price">${WT.priceHTML(f, first)}</div>
       ${packs.length > 1 ? `<div class="chips" role="group" aria-label="Pack size">${packs.map((p, i) =>
-        `<button type="button" class="chip" data-price="${p.price}" aria-pressed="${i === 0}">${p.size} Pack</button>`).join("")}</div>` : ""}
+        `<button type="button" class="chip" data-pack="${p.size}" data-price="${p.price}" aria-pressed="${i === 0}">${p.size} Pack</button>`).join("")}</div>` : ""}
       <div class="stock${f.inStock ? "" : " out"}">${f.inStock ? "In stock, ready to ship" : "Out of stock"}</div>
-      ${f.productUrl ? `<a class="btn" href="${esc(f.productUrl)}" rel="${amazon ? "nofollow noopener" : "noopener"}">${amazon ? "Buy on Amazon.ca" : f.inStock ? "Add to cart" : "View in store"}</a>`
+      ${amazon ? `<a class="btn" href="${esc(f.productUrl)}" rel="nofollow noopener">Buy on Amazon.ca</a>`
+        : sellable(f) ? `<div class="buy-row">${f.inStock ? `<div class="qty" role="group" aria-label="Quantity">
+            <button type="button" data-step="-1" aria-label="One fewer">−</button><input type="number" min="1" max="20" value="1" inputmode="numeric" aria-label="Quantity">
+            <button type="button" data-step="1" aria-label="One more">+</button></div>` : ""}${WT.buyButton(f, packs)}</div>
+          <p class="ship-note"><span>Ships within Canada</span><span>Free shipping over ${money(STORE.freeShippingOver).replace(/\.00$/, "")}</span><span>Secure checkout</span></p>`
         : `<a class="btn" href="#contact">Contact us to order</a>`}
       ${f.description ? `<p class="lead">${esc(clip(f.description, 320))}</p>` : ""}
       ${f.aliases.length ? `<div><h2 style="font-family:var(--body);font-size:15px;margin-bottom:8px">Also replaces</h2>
@@ -292,6 +300,52 @@ for (const b of brands) {
   urls.push([url, "0.7"]);
 }
 
+// ---------- Shop pages: cart, thank-you, shipping info, admin orders (not indexed) ----------
+const freeOver = money(STORE.freeShippingOver).replace(/\.00$/, "");
+write("cart.html", page({ title: `Your cart | ${STORE.name}`, description: "Your shopping cart.", url: "/cart.html", robots: "noindex, follow",
+  body: `<main class="wrap shop-page">
+  ${crumbs([["Home", "/"], ["Cart", "/cart.html"]])}
+  <h1>Your cart</h1>
+  <div id="cartRoot"><div class="empty">Loading your cart…</div></div>
+</main>`,
+  scripts: `<script>window.SHIP = ${JSON.stringify({ flat: STORE.shippingFlat, freeOver: STORE.freeShippingOver })};</script>
+<script src="/cart-page.js"></script>` }));
+
+write("order.html", page({ title: `Order confirmed | ${STORE.name}`, description: "Thanks for your order.", url: "/order.html", robots: "noindex, nofollow",
+  body: `<main class="wrap shop-page">
+  <div id="orderRoot" class="prose done-box" aria-live="polite"><p>Loading your order…</p></div>
+</main>`, scripts: `<script src="/order-page.js"></script>` }));
+
+write("admin/orders.html", page({ title: `Orders | ${STORE.name}`, description: "Store orders.", url: "/admin/orders.html", robots: "noindex, nofollow",
+  body: `<main class="wrap shop-page">
+  <h1>Orders</h1>
+  <div id="admRoot"></div>
+</main>`, scripts: `<script src="/admin/orders.js"></script>` }));
+
+write("shipping.html", page({ title: `Shipping, returns and privacy | ${STORE.name}`, url: "/shipping.html",
+  description: `${STORE.name} ships refrigerator filters across Canada. Flat ${money(STORE.shippingFlat)} shipping, free on orders over ${freeOver}. Prices in Canadian dollars.`,
+  body: `<main class="wrap shop-page">
+  ${crumbs([["Home", "/"], ["Shipping, returns & privacy", "/shipping.html"]])}
+  <h1>Shipping, returns &amp; privacy</h1>
+  <div class="prose">
+    <h2>Where we ship</h2>
+    <p>We ship to addresses in Canada.</p>
+    <h2>Shipping cost</h2>
+    <p>Shipping is a flat ${money(STORE.shippingFlat)} per order. Orders of ${freeOver} or more (before tax) ship free.</p>
+    <h2>Prices and tax</h2>
+    <p>All prices are in Canadian dollars. GST, HST or PST for your province is worked out and added at checkout.</p>
+    <h2>Payment</h2>
+    <p>Payments are handled by Stripe. Your card number goes straight to Stripe and is never seen or stored by ${STORE.name}.</p>
+    <h2>Returns and problems with an order</h2>
+    <p>If something is wrong with your order, email <a class="link" href="mailto:${esc(STORE.email)}">${esc(STORE.email)}</a> with your order number and we'll help.</p>
+    <h2>Privacy</h2>
+    <p>When you order, we keep your name, email, phone number and shipping address so we can ship your order and contact you about it. We don't sell your information. Email us to ask what we hold about you or to have it removed.</p>
+    <h2>Contact</h2>
+    <p><a class="link" href="mailto:${esc(STORE.email)}">${esc(STORE.email)}</a> · ${esc(STORE.phone)}</p>
+  </div>
+</main>` }));
+urls.push(["/shipping.html", "0.3"]);
+
 // Sitemap + robots
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -302,6 +356,9 @@ write("robots.txt", `User-agent: *
 Allow: /
 Disallow: /api/
 Disallow: /filters.html
+Disallow: /cart.html
+Disallow: /order.html
+Disallow: /admin/
 
 Sitemap: ${SITE}/sitemap.xml
 `);

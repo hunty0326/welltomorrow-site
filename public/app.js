@@ -142,12 +142,82 @@ document.addEventListener("click", (e) => {
   const group = chip.parentElement;
   group.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", String(c === chip)));
   const box = chip.closest(".card, .buy");
+  const add = box?.querySelector("[data-add]");
+  if (add) { add.dataset.pack = chip.dataset.pack || "1"; add.dataset.price = chip.dataset.price; }
   const now = box?.querySelector(".now");
   if (now) now.textContent = money(Number(chip.dataset.price));
   const s = box?.querySelector(".price s");
   if (s) s.hidden = chip !== group.firstElementChild;
 });
 
+/* ---------------- Cart (kept in this browser; prices are re-checked by the server at checkout) ---------------- */
+const Cart = {
+  KEY: "wt-cart",
+  read() { try { const v = JSON.parse(localStorage.getItem(this.KEY)); return Array.isArray(v) ? v : []; } catch { return []; } },
+  write(items) {
+    try { localStorage.setItem(this.KEY, JSON.stringify(items)); } catch {}
+    updateCartBadge();
+    dispatchEvent(new CustomEvent("cart:change"));
+  },
+  count() { return this.read().reduce((n, i) => n + (i.qty || 0), 0); },
+  add(item) {
+    const items = this.read();
+    const hit = items.find((i) => i.part === item.part && i.pack === item.pack);
+    if (hit) Object.assign(hit, { ...item, qty: Math.min(20, hit.qty + item.qty) });
+    else items.push({ ...item, qty: Math.min(20, item.qty) });
+    this.write(items);
+  },
+  setQty(part, pack, qty) {
+    const items = this.read().map((i) => (i.part === part && i.pack === pack ? { ...i, qty: Math.max(1, Math.min(20, qty)) } : i));
+    this.write(items);
+  },
+  remove(part, pack) { this.write(this.read().filter((i) => !(i.part === part && i.pack === pack))); },
+  clear() { this.write([]); },
+};
+window.Cart = Cart;
+
+function updateCartBadge() {
+  const n = Cart.count();
+  document.querySelectorAll(".cart-count").forEach((b) => { b.textContent = n > 99 ? "99+" : String(n); b.hidden = n === 0; });
+  document.querySelectorAll(".cart-btn").forEach((a) => a.setAttribute("aria-label", n ? `Cart, ${n} item${n === 1 ? "" : "s"}` : "Cart"));
+}
+addEventListener("storage", (e) => { if (e.key === Cart.KEY) updateCartBadge(); });
+
+let toastTimer;
+function toast(html) {
+  let t = $(".toast");
+  if (!t) { t = document.createElement("div"); t.className = "toast"; t.setAttribute("role", "status"); document.body.append(t); }
+  t.innerHTML = html;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 5000);
+}
+
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-add]");
+  if (!b) return;
+  const qtyEl = b.closest(".buy")?.querySelector(".qty input");
+  const qty = Math.max(1, Math.min(20, Number.parseInt(qtyEl?.value, 10) || 1));
+  const pack = Number(b.dataset.pack) || 1;
+  Cart.add({ part: b.dataset.add, pack, qty, price: Number(b.dataset.price), name: b.dataset.name, image: b.dataset.image || "", href: b.dataset.href });
+  b.classList.add("added");
+  const label = b.textContent;
+  b.textContent = "Added ✓";
+  setTimeout(() => { b.textContent = label; b.classList.remove("added"); }, 1400);
+  toast(`<span><b>Added to cart:</b> ${esc(b.dataset.name)}${pack > 1 ? ` (${pack} pack)` : ""}${qty > 1 ? ` × ${qty}` : ""}</span>
+    <a class="btn small" href="/cart.html">View cart</a>`);
+});
+
+// Quantity steppers ( − 1 + )
+document.addEventListener("click", (e) => {
+  const s = e.target.closest(".qty [data-step]");
+  if (!s) return;
+  const input = s.closest(".qty").querySelector("input");
+  input.value = Math.max(1, Math.min(20, (Number.parseInt(input.value, 10) || 1) + Number(s.dataset.step)));
+  input.dispatchEvent(new Event("change", { bubbles: true }));
+});
+
 setupHeader();
 setupFooter();
 setupHelp();
+updateCartBadge();

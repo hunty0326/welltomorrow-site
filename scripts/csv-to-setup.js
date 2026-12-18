@@ -21,7 +21,12 @@ schema = schema.replace(/CREATE TABLE (dbo\.\w+) \(/g, (m, t) => `IF OBJECT_ID('
   .replace(/CREATE INDEX (\w+) ON (dbo\.\w+)\(([^)]+)\);/g, (m, ix, t, c) =>
     `IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = '${ix}') EXEC('CREATE INDEX ${ix} ON ${t}(${c})');`);
 const upgrade = `IF COL_LENGTH('dbo.filters', 'slug') IS NULL ALTER TABLE dbo.filters ADD slug NVARCHAR(120) NULL;
-IF COL_LENGTH('dbo.filters', 'ext_price') IS NULL ALTER TABLE dbo.filters ADD ext_price DECIMAL(10,2) NULL;`;
+IF COL_LENGTH('dbo.filters', 'ext_price') IS NULL ALTER TABLE dbo.filters ADD ext_price DECIMAL(10,2) NULL;
+IF DATABASE_PRINCIPAL_ID('filter_site_reader') IS NOT NULL
+BEGIN
+  GRANT INSERT, UPDATE ON dbo.orders TO filter_site_reader;
+  GRANT INSERT ON dbo.order_items TO filter_site_reader;
+END`;
 const out = `-- WellTomorrow filter finder: tables + catalog (${data.length} products). Generated from catalog.csv.
 -- Part 1 creates or upgrades the tables. Part 2 loads the catalog. Safe to re-run.
 SET NOCOUNT ON;

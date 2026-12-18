@@ -1,11 +1,11 @@
 [build]
-  command = "node scripts/build-site.js"
+  command = "node scripts/mirror-images.js && node scripts/build-site.js"
   publish = "public"
   functions = "netlify/functions"
 
 [functions]
   node_bundler = "esbuild"
-  external_node_modules = ["mssql"]
+  external_node_modules = ["mssql", "stripe"]
 
 # Pretty API path: /api/search?q=LT700P
 [[redirects]]
@@ -18,3 +18,9 @@
   [headers.values]
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-store"

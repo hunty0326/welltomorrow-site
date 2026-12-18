@@ -54,3 +54,49 @@ CREATE INDEX IX_mf_filter ON dbo.model_filters(filter_id);
 -- and put the same password in Netlify's environment variables (AZURE_SQL_PASSWORD).
 -- CREATE USER filter_site_reader WITH PASSWORD = 'CHANGE-ME-long-random-password';
 -- ALTER ROLE db_datareader ADD MEMBER filter_site_reader;
+
+-- Orders placed on the site. Stripe takes the payment; the webhook (netlify/functions/stripe-webhook.mjs) saves each paid order here.
+CREATE TABLE dbo.orders (
+  id                 INT IDENTITY(1,1) PRIMARY KEY,
+  order_number AS ('WT' + CAST(id + 1000 AS VARCHAR(12))) PERSISTED,
+  stripe_session_id  NVARCHAR(255) NOT NULL,
+  payment_intent     NVARCHAR(255) NULL,
+  status             NVARCHAR(20)  NOT NULL DEFAULT 'paid',  -- pending, paid, shipped, cancelled, refunded, failed
+  email              NVARCHAR(255) NULL,
+  customer_name      NVARCHAR(200) NULL,
+  phone              NVARCHAR(50)  NULL,
+  ship_name          NVARCHAR(200) NULL,
+  ship_line1         NVARCHAR(200) NULL,
+  ship_line2         NVARCHAR(200) NULL,
+  ship_city          NVARCHAR(100) NULL,
+  ship_province      NVARCHAR(50)  NULL,
+  ship_postal        NVARCHAR(20)  NULL,
+  ship_country       NVARCHAR(2)   NULL,
+  subtotal           DECIMAL(10,2) NULL,
+  shipping           DECIMAL(10,2) NULL,
+  tax                DECIMAL(10,2) NULL,
+  total              DECIMAL(10,2) NULL,
+  currency           NVARCHAR(3)   NOT NULL DEFAULT 'CAD',
+  carrier            NVARCHAR(50)  NULL,
+  tracking           NVARCHAR(100) NULL,
+  notes              NVARCHAR(1000) NULL,
+  created_at         DATETIME2 NOT NULL DEFAULT SYSUTCDATETIME(),
+  shipped_at         DATETIME2 NULL,
+  CONSTRAINT UQ_orders_session UNIQUE (stripe_session_id)
+);
+
+CREATE TABLE dbo.order_items (
+  id           INT IDENTITY(1,1) PRIMARY KEY,
+  order_id     INT NOT NULL REFERENCES dbo.orders(id) ON DELETE CASCADE,
+  part_number  NVARCHAR(64)  NOT NULL,
+  name         NVARCHAR(250) NULL,
+  pack_size    INT NOT NULL DEFAULT 1,
+  quantity     INT NOT NULL,
+  unit_price   DECIMAL(10,2) NOT NULL,
+  line_total   DECIMAL(10,2) NOT NULL
+);
+CREATE INDEX IX_order_items_order ON dbo.order_items(order_id);
+
+-- The website login may read the catalog and write orders, nothing else:
+-- GRANT INSERT, UPDATE ON dbo.orders TO filter_site_reader;
+-- GRANT INSERT ON dbo.order_items TO filter_site_reader;
