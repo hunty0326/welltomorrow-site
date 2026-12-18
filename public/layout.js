@@ -7,7 +7,7 @@
     logo: "/img/logo.png",
     accountUrl: "https://filterappliance.shop/account",
     cartUrl: "https://filterappliance.shop/cart",
-    email: "support@example.com",          // shown under Contact
+    email: "FilterWorldInfo@gmail.com",   // shown under Contact
     phone: "403-615-9488",
     currency: "USD",                        // prices from the Shopify store
     tagline: "Replacement refrigerator water and air filters",
