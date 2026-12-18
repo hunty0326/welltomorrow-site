@@ -4,20 +4,20 @@
   "type": "water",
   "brand": "LG",
   "name": "LG LT500P Genuine Replacement Refrigerator Water Filter",
-  "price": 35.73,
-  "salePrice": 29.03,
+  "price": 40.64,
+  "salePrice": 38.61,
   "packs": [
    {
     "size": 1,
-    "price": 29.03
+    "price": 38.61
    },
    {
     "size": 2,
-    "price": 52
+    "price": 69.16
    },
    {
     "size": 3,
-    "price": 79.99
+    "price": 106.39
    }
   ],
   "inStock": true,
@@ -35,20 +35,20 @@
   "type": "water",
   "brand": "LG",
   "name": "LG LT800P Genuine Replacement Refrigerator Water Filter",
-  "price": 35.73,
-  "salePrice": 19.99,
+  "price": 27.99,
+  "salePrice": 26.59,
   "packs": [
    {
     "size": 1,
-    "price": 19.99
+    "price": 26.59
    },
    {
     "size": 2,
-    "price": 36.99
+    "price": 49.2
    },
    {
     "size": 3,
-    "price": 55.99
+    "price": 74.47
    }
   ],
   "inStock": true,
@@ -66,20 +66,20 @@
   "type": "water",
   "brand": "LG",
   "name": "LG LT700P Genuine Replacement Refrigerator Water Filter",
-  "price": 34.98,
-  "salePrice": 19.99,
+  "price": 27.99,
+  "salePrice": 26.59,
   "packs": [
    {
     "size": 1,
-    "price": 19.99
+    "price": 26.59
    },
    {
     "size": 2,
-    "price": 37.99
+    "price": 50.53
    },
    {
     "size": 3,
-    "price": 55.99
+    "price": 74.47
    }
   ],
   "inStock": true,
@@ -97,20 +97,20 @@
   "type": "water",
   "brand": "LG",
   "name": "LG LT600P Genuine Replacement Refrigerator Water Filter",
-  "price": 35.74,
-  "salePrice": 19.99,
+  "price": 27.99,
+  "salePrice": 26.59,
   "packs": [
    {
     "size": 1,
-    "price": 19.99
+    "price": 26.59
    },
    {
     "size": 2,
-    "price": 37.99
+    "price": 50.53
    },
    {
     "size": 3,
-    "price": 55.5
+    "price": 73.82
    }
   ],
   "inStock": true,
@@ -128,20 +128,20 @@
   "type": "air",
   "brand": "Sub-Zero",
   "name": "Sub-Zero 7042798 Air Purification Cartridge Replacement",
-  "price": 55,
-  "salePrice": 38.5,
+  "price": 53.9,
+  "salePrice": 51.21,
   "packs": [
    {
     "size": 1,
-    "price": 38.5
+    "price": 51.21
    },
    {
     "size": 2,
-    "price": 68.66
+    "price": 91.31
    },
    {
     "size": 3,
-    "price": 102.99
+    "price": 136.98
    }
   ],
   "inStock": true,
@@ -159,20 +159,20 @@
   "type": "water",
   "brand": "Sub-Zero",
   "name": "Sub-Zero 4204490 Refrigerator Water Filter Replacement",
-  "price": 52,
-  "salePrice": 37.99,
+  "price": 53.19,
+  "salePrice": 50.53,
   "packs": [
    {
     "size": 1,
-    "price": 37.99
+    "price": 50.53
    },
    {
     "size": 2,
-    "price": 71.29
+    "price": 94.82
    },
    {
     "size": 3,
-    "price": 107.73
+    "price": 143.28
    }
   ],
   "inStock": true,
@@ -190,12 +190,12 @@
   "type": "combo",
   "brand": "Sub-Zero",
   "name": "Sub-Zero 4204490 Water Filter & 7007067 Air Cartridge Combo Pack",
-  "price": 115,
-  "salePrice": 75.99,
+  "price": 106.39,
+  "salePrice": 101.07,
   "packs": [
    {
     "size": 1,
-    "price": 75.99
+    "price": 101.07
    }
   ],
   "inStock": true,
@@ -216,12 +216,12 @@
   "type": "combo",
   "brand": "Sub-Zero",
   "name": "Sub-Zero 4204490 Water Filter & 7042798 Air Cartridge Combo Pack",
-  "price": 87.74,
-  "salePrice": 75.03,
+  "price": 105.04,
+  "salePrice": 99.79,
   "packs": [
    {
     "size": 1,
-    "price": 75.03
+    "price": 99.79
    }
   ],
   "inStock": true,
@@ -242,12 +242,12 @@
   "type": "water",
   "brand": "Sub-Zero",
   "name": "Sub-Zero 7023812 Refrigerator Water Filter",
-  "price": 59.99,
-  "salePrice": 42,
+  "price": 58.8,
+  "salePrice": 55.86,
   "packs": [
    {
     "size": 1,
-    "price": 42
+    "price": 55.86
    }
   ],
   "inStock": true,
@@ -265,12 +265,12 @@
   "type": "water",
   "brand": "Sub-Zero",
   "name": "Sub-Zero 7012333 UC-15 Ice Maker Water Filter",
-  "price": 74,
-  "salePrice": 45.99,
+  "price": 64.39,
+  "salePrice": 61.17,
   "packs": [
    {
     "size": 1,
-    "price": 45.99
+    "price": 61.17
    }
   ],
   "inStock": true,
@@ -291,20 +291,20 @@
   "type": "air",
   "brand": "Sub-Zero",
   "name": "Sub-Zero 7007067 Refrigerator Air Purification Cartridge",
-  "price": 65,
-  "salePrice": 39.99,
+  "price": 55.99,
+  "salePrice": 53.19,
   "packs": [
    {
     "size": 1,
-    "price": 39.99
+    "price": 53.19
    },
    {
     "size": 2,
-    "price": 76.99
+    "price": 102.4
    },
    {
     "size": 3,
-    "price": 109.99
+    "price": 146.29
    }
   ],
   "inStock": true,
@@ -322,20 +322,20 @@
   "type": "air",
   "brand": "LG",
   "name": "LG LT120F Genuine Refrigerator Air Filter Replacement",
-  "price": 14.94,
-  "salePrice": 14.14,
+  "price": 19.8,
+  "salePrice": 18.81,
   "packs": [
    {
     "size": 1,
-    "price": 14.14
+    "price": 18.81
    },
    {
     "size": 2,
-    "price": 27.28
+    "price": 36.28
    },
    {
     "size": 4,
-    "price": 48.55
+    "price": 64.57
    }
   ],
   "inStock": true,
@@ -355,12 +355,12 @@
   "type": "water",
   "brand": "GE",
   "name": "GE XWF Refrigerator Water Filter – Fits GE French Door Models",
-  "price": 40.98,
-  "salePrice": null,
+  "price": 57.37,
+  "salePrice": 54.5,
   "packs": [
    {
     "size": 1,
-    "price": 40.98
+    "price": 54.5
    }
   ],
   "inStock": true,
@@ -378,20 +378,20 @@
   "type": "water",
   "brand": "GE",
   "name": "GE RPWFE Refrigerator Water Filter Replacement (No Chip)",
-  "price": 35.74,
-  "salePrice": 29.04,
+  "price": 40.66,
+  "salePrice": 38.63,
   "packs": [
    {
     "size": 1,
-    "price": 29.04
+    "price": 38.63
    },
    {
     "size": 2,
-    "price": 52.79
+    "price": 70.21
    },
    {
     "size": 3,
-    "price": 81.84
+    "price": 108.85
    }
   ],
   "inStock": true,
@@ -409,12 +409,12 @@
   "type": "water",
   "brand": "GE",
   "name": "GE MSWF Replacement Refrigerator Water Filter, White",
-  "price": 38.99,
-  "salePrice": 31.68,
+  "price": 44.35,
+  "salePrice": 42.13,
   "packs": [
    {
     "size": 1,
-    "price": 31.68
+    "price": 42.13
    }
   ],
   "inStock": true,
@@ -432,20 +432,20 @@
   "type": "water",
   "brand": "GE",
   "name": "GE MWF Compatible Refrigerator Water Filter – Replaces MWF, GWF, GWFA",
-  "price": 32.48,
-  "salePrice": 26.39,
+  "price": 36.95,
+  "salePrice": 35.1,
   "packs": [
    {
     "size": 1,
-    "price": 26.39
+    "price": 35.1
    },
    {
     "size": 2,
-    "price": 52.8
+    "price": 70.22
    },
    {
     "size": 3,
-    "price": 79.2
+    "price": 105.34
    }
   ],
   "inStock": true,
@@ -470,12 +470,12 @@
   "type": "water",
   "brand": "GE",
   "name": "GE GSWF Refrigerator Water Filter",
-  "price": 19.99,
-  "salePrice": null,
+  "price": 27.99,
+  "salePrice": 26.59,
   "packs": [
    {
     "size": 1,
-    "price": 19.99
+    "price": 26.59
    }
   ],
   "inStock": true,
@@ -493,20 +493,20 @@
   "type": "water",
   "brand": "Frigidaire",
   "name": "Frigidaire WF3CB PureSource 3 Refrigerator Water Filter (Old Model, Blue)",
-  "price": 34.44,
-  "salePrice": 25.99,
+  "price": 36.39,
+  "salePrice": 34.57,
   "packs": [
    {
     "size": 1,
-    "price": 25.99
+    "price": 34.57
    },
    {
     "size": 2,
-    "price": 50.98
+    "price": 67.8
    },
    {
     "size": 3,
-    "price": 75.95
+    "price": 101.01
    }
   ],
   "inStock": true,
@@ -527,20 +527,20 @@
   "type": "water",
   "brand": "Frigidaire",
   "name": "Frigidaire WF3CB PureSource 3 Refrigerator Water Filter",
-  "price": 34.44,
-  "salePrice": 27.99,
+  "price": 39.19,
+  "salePrice": 37.23,
   "packs": [
    {
     "size": 1,
-    "price": 27.99
+    "price": 37.23
    },
    {
     "size": 2,
-    "price": 55.98
+    "price": 74.45
    },
    {
     "size": 3,
-    "price": 83.95
+    "price": 111.65
    }
   ],
   "inStock": true,
@@ -561,20 +561,20 @@
   "type": "water",
   "brand": "Frigidaire",
   "name": "Frigidaire WF2CB PureSource 2 Refrigerator Water Filter",
-  "price": 32.49,
-  "salePrice": 26.4,
+  "price": 36.96,
+  "salePrice": 35.11,
   "packs": [
    {
     "size": 1,
-    "price": 26.4
+    "price": 35.11
    },
    {
     "size": 2,
-    "price": 52.8
+    "price": 70.22
    },
    {
     "size": 3,
-    "price": 79.2
+    "price": 105.34
    }
   ],
   "inStock": true,
@@ -594,20 +594,20 @@
   "type": "water",
   "brand": "Frigidaire",
   "name": "Frigidaire ULTRAWF PureSource Ultra Refrigerator Water Filter",
-  "price": 38.99,
-  "salePrice": 30.68,
+  "price": 42.95,
+  "salePrice": 40.8,
   "packs": [
    {
     "size": 1,
-    "price": 30.68
+    "price": 40.8
    },
    {
     "size": 2,
-    "price": 60.36
+    "price": 80.28
    },
    {
     "size": 3,
-    "price": 90.99
+    "price": 121.02
    }
   ],
   "inStock": true,
@@ -628,20 +628,20 @@
   "type": "water",
   "brand": "Frigidaire",
   "name": "Frigidaire ULTRAWF PureSource Ultra Refrigerator Water Filter (Old Model, Blue)",
-  "price": 38.99,
-  "salePrice": 31.68,
+  "price": 44.35,
+  "salePrice": 42.13,
   "packs": [
    {
     "size": 1,
-    "price": 31.68
+    "price": 42.13
    },
    {
     "size": 2,
-    "price": 63.36
+    "price": 84.27
    },
    {
     "size": 3,
-    "price": 95.05
+    "price": 126.42
    }
   ],
   "inStock": true,
@@ -662,16 +662,16 @@
   "type": "air",
   "brand": "Frigidaire",
   "name": "Frigidaire PAULTRA2 Pure Air Ultra II Refrigerator Air Filter",
-  "price": 14.76,
-  "salePrice": null,
+  "price": 20.66,
+  "salePrice": 19.63,
   "packs": [
    {
     "size": 1,
-    "price": 14.76
+    "price": 19.63
    },
    {
     "size": 2,
-    "price": 25.31
+    "price": 33.66
    }
   ],
   "inStock": true,
@@ -692,12 +692,12 @@
   "type": "air",
   "brand": "Frigidaire",
   "name": "Frigidaire PAULTRA Pure Air Ultra Refrigerator Air Filter",
-  "price": 14.49,
-  "salePrice": null,
+  "price": 20.29,
+  "salePrice": 19.28,
   "packs": [
    {
     "size": 1,
-    "price": 14.49
+    "price": 19.28
    }
   ],
   "inStock": true,
@@ -718,12 +718,12 @@
   "type": "air",
   "brand": "Frigidaire",
   "name": "Frigidaire FRPFUAF1 PureFresh Universal Refrigerator Air Filter Replacement",
-  "price": 15,
-  "salePrice": 12.99,
+  "price": 18.19,
+  "salePrice": 17.28,
   "packs": [
    {
     "size": 1,
-    "price": 12.99
+    "price": 17.28
    }
   ],
   "inStock": true,
@@ -743,20 +743,20 @@
   "type": "water",
   "brand": "Frigidaire",
   "name": "Frigidaire EPTWFU01 PureSource Ultra II Refrigerator Water Filter (Old Model, Blue)",
-  "price": 31.19,
-  "salePrice": 25.34,
+  "price": 35.48,
+  "salePrice": 33.71,
   "packs": [
    {
     "size": 1,
-    "price": 25.34
+    "price": 33.71
    },
    {
     "size": 2,
-    "price": 50.69
+    "price": 67.42
    },
    {
     "size": 3,
-    "price": 76.04
+    "price": 101.14
    }
   ],
   "inStock": true,
@@ -777,12 +777,12 @@
   "type": "water",
   "brand": "Bosch",
   "name": "Bosch Thermador REPLFLTR10 Refrigerator Water Filter (00740560)",
-  "price": 38.97,
-  "salePrice": 31.66,
+  "price": 44.32,
+  "salePrice": 42.1,
   "packs": [
    {
     "size": 1,
-    "price": 31.66
+    "price": 42.1
    }
   ],
   "inStock": true,
@@ -803,20 +803,20 @@
   "type": "water",
   "brand": "Bosch",
   "name": "Bosch UltraClarity REPLFLTR10 Refrigerator Water Filter (9000 077104)",
-  "price": 38.97,
-  "salePrice": 31.66,
+  "price": 44.32,
+  "salePrice": 42.1,
   "packs": [
    {
     "size": 1,
-    "price": 31.66
+    "price": 42.1
    },
    {
     "size": 2,
-    "price": 63.33
+    "price": 84.23
    },
    {
     "size": 3,
-    "price": 94.99
+    "price": 126.34
    }
   ],
   "inStock": true,
@@ -837,12 +837,12 @@
   "type": "water",
   "brand": "Kenmore",
   "name": "Kenmore 9690 (46-9690) Refrigerator Water Filter Replacement",
-  "price": 25.99,
-  "salePrice": null,
+  "price": 36.39,
+  "salePrice": 34.57,
   "packs": [
    {
     "size": 1,
-    "price": 25.99
+    "price": 34.57
    }
   ],
   "inStock": true,
@@ -864,12 +864,12 @@
   "type": "water",
   "brand": "Kenmore",
   "name": "Kenmore 9915 (46-9915) Refrigerator Water Filter",
-  "price": 45.99,
-  "salePrice": null,
+  "price": 64.39,
+  "salePrice": 61.17,
   "packs": [
    {
     "size": 1,
-    "price": 45.99
+    "price": 61.17
    }
   ],
   "inStock": true,
@@ -890,12 +890,12 @@
   "type": "water",
   "brand": "Kenmore",
   "name": "Kenmore Elite 9980 (46-9980) Refrigerator Water Filter",
-  "price": 20.83,
-  "salePrice": 19.93,
+  "price": 27.9,
+  "salePrice": 26.51,
   "packs": [
    {
     "size": 1,
-    "price": 19.93
+    "price": 26.51
    }
   ],
   "inStock": true,
@@ -917,12 +917,12 @@
   "type": "water",
   "brand": "Kenmore",
   "name": "Kenmore Elite 9490 (46-9490) Refrigerator Water Filter",
-  "price": 22.17,
-  "salePrice": 18.01,
+  "price": 25.21,
+  "salePrice": 23.95,
   "packs": [
    {
     "size": 1,
-    "price": 18.01
+    "price": 23.95
    }
   ],
   "inStock": true,
@@ -945,20 +945,20 @@
   "type": "air",
   "brand": "Kenmore",
   "name": "Kenmore Elite 469918 (46-9918) Refrigerator Air Filter",
-  "price": 38.58,
-  "salePrice": null,
+  "price": 54.01,
+  "salePrice": 51.31,
   "packs": [
    {
     "size": 3,
-    "price": 38.58
+    "price": 51.31
    },
    {
     "size": 4,
-    "price": 47.44
+    "price": 63.1
    },
    {
     "size": 6,
-    "price": 59.15
+    "price": 78.67
    }
   ],
   "inStock": true,
@@ -978,12 +978,12 @@
   "type": "water",
   "brand": "Kenmore",
   "name": "Kenmore 9999 (46-9999) Refrigerator Water Filter Replacement",
-  "price": 35.99,
-  "salePrice": 29.99,
+  "price": 41.99,
+  "salePrice": 39.89,
   "packs": [
    {
     "size": 1,
-    "price": 29.99
+    "price": 39.89
    }
   ],
   "inStock": true,
@@ -1003,12 +1003,12 @@
   "type": "water",
   "brand": "Kenmore",
   "name": "Kenmore 9990 (46-9990) Refrigerator Water Filter",
-  "price": 35.99,
-  "salePrice": null,
+  "price": 50.39,
+  "salePrice": 47.87,
   "packs": [
    {
     "size": 1,
-    "price": 35.99
+    "price": 47.87
    }
   ],
   "inStock": true,
@@ -1030,20 +1030,20 @@
   "type": "water",
   "brand": "Kenmore",
   "name": "Kenmore 9911 (46-9911) Refrigerator Water Filter Replacement",
-  "price": 28.99,
-  "salePrice": null,
+  "price": 40.59,
+  "salePrice": 38.56,
   "packs": [
    {
     "size": 1,
-    "price": 28.99
+    "price": 38.56
    },
    {
     "size": 2,
-    "price": 55
+    "price": 73.15
    },
    {
     "size": 3,
-    "price": 80
+    "price": 106.4
    }
   ],
   "inStock": true,
@@ -1066,20 +1066,20 @@
   "type": "water",
   "brand": "Kenmore",
   "name": "Kenmore 9890 (46-9890) Refrigerator Water Filter Replacement",
-  "price": 23.56,
-  "salePrice": 19.14,
+  "price": 26.8,
+  "salePrice": 25.46,
   "packs": [
    {
     "size": 1,
-    "price": 19.14
+    "price": 25.46
    },
    {
     "size": 2,
-    "price": 38.28
+    "price": 50.91
    },
    {
     "size": 3,
-    "price": 57.43
+    "price": 76.38
    }
   ],
   "inStock": true,
@@ -1101,20 +1101,20 @@
   "type": "water",
   "brand": "Kenmore",
   "name": "Kenmore 9084 (46-9084) Refrigerator Water Filter Replacement",
-  "price": 50,
-  "salePrice": 25,
+  "price": 35,
+  "salePrice": 33.25,
   "packs": [
    {
     "size": 1,
-    "price": 25
+    "price": 33.25
    },
    {
     "size": 2,
-    "price": 50
+    "price": 66.5
    },
    {
     "size": 3,
-    "price": 75
+    "price": 99.75
    }
   ],
   "inStock": true,
@@ -1138,20 +1138,20 @@
   "type": "water",
   "brand": "Kenmore",
   "name": "Kenmore 9083 (46-9083) Refrigerator Water Filter Replacement",
-  "price": 21.5,
-  "salePrice": null,
+  "price": 30.1,
+  "salePrice": 28.6,
   "packs": [
    {
     "size": 1,
-    "price": 21.5
+    "price": 28.6
    },
    {
     "size": 2,
-    "price": 39.5
+    "price": 52.54
    },
    {
     "size": 3,
-    "price": 59.5
+    "price": 79.14
    }
   ],
   "inStock": true,
@@ -1171,20 +1171,20 @@
   "type": "water",
   "brand": "Kenmore",
   "name": "Kenmore 9082 (46-9082) Refrigerator Water Filter Replacement",
-  "price": 17,
-  "salePrice": 14.5,
+  "price": 20.3,
+  "salePrice": 19.29,
   "packs": [
    {
     "size": 1,
-    "price": 14.5
+    "price": 19.29
    },
    {
     "size": 2,
-    "price": 27.5
+    "price": 36.58
    },
    {
     "size": 3,
-    "price": 38
+    "price": 50.54
    }
   ],
   "inStock": true,
@@ -1206,16 +1206,16 @@
   "type": "water",
   "brand": "Bosch",
   "name": "Bosch BORPLFTR55 Ultra Clarity Pro Refrigerator Water Filter",
-  "price": 29.81,
-  "salePrice": null,
+  "price": 41.73,
+  "salePrice": 39.64,
   "packs": [
    {
     "size": 1,
-    "price": 29.81
+    "price": 39.64
    },
    {
     "size": 2,
-    "price": 58.6
+    "price": 77.94
    }
   ],
   "inStock": true,
@@ -1235,20 +1235,20 @@
   "type": "water",
   "brand": "Kenmore",
   "name": "Kenmore 9081 (46-9081) Refrigerator Water Filter Replacement",
-  "price": 17.99,
-  "salePrice": null,
+  "price": 25.19,
+  "salePrice": 23.93,
   "packs": [
    {
     "size": 1,
-    "price": 17.99
+    "price": 23.93
    },
    {
     "size": 2,
-    "price": 33.99
+    "price": 45.21
    },
    {
     "size": 3,
-    "price": 49.99
+    "price": 66.49
    }
   ],
   "inStock": true,
@@ -1268,20 +1268,20 @@
   "type": "water",
   "brand": "Kenmore",
   "name": "Kenmore 9085 (469085) Refrigerator Water Filter Replacement",
-  "price": 25.35,
-  "salePrice": 20.6,
+  "price": 28.84,
+  "salePrice": 27.4,
   "packs": [
    {
     "size": 1,
-    "price": 20.6
+    "price": 27.4
    },
    {
     "size": 2,
-    "price": 41.2
+    "price": 54.8
    },
    {
     "size": 3,
-    "price": 61.79
+    "price": 82.18
    }
   ],
   "inStock": true,
@@ -1301,20 +1301,20 @@
   "type": "water",
   "brand": "Kenmore",
   "name": "Kenmore 9130 (46-9130) Refrigerator Water Filter Replacement",
-  "price": 45,
-  "salePrice": null,
+  "price": 63,
+  "salePrice": 59.85,
   "packs": [
    {
     "size": 1,
-    "price": 45
+    "price": 59.85
    },
    {
     "size": 2,
-    "price": 88.99
+    "price": 118.36
    },
    {
     "size": 3,
-    "price": 125
+    "price": 166.25
    }
   ],
   "inStock": true,
@@ -1334,20 +1334,20 @@
   "type": "water",
   "brand": "Liebherr",
   "name": "Liebherr 7440000 Refrigerator Water Filter Replacement (744000200)",
-  "price": 49.5,
-  "salePrice": null,
+  "price": 69.3,
+  "salePrice": 65.84,
   "packs": [
    {
     "size": 1,
-    "price": 49.5
+    "price": 65.84
    },
    {
     "size": 2,
-    "price": 99.5
+    "price": 132.34
    },
    {
     "size": 3,
-    "price": 149
+    "price": 198.17
    }
   ],
   "inStock": true,
@@ -1367,20 +1367,20 @@
   "type": "water",
   "brand": "Sub-Zero",
   "name": "Sub-Zero 7012333 UC-15 Ice Maker Water Filter",
-  "price": 44,
-  "salePrice": null,
+  "price": 61.6,
+  "salePrice": 58.52,
   "packs": [
    {
     "size": 1,
-    "price": 44
+    "price": 58.52
    },
    {
     "size": 2,
-    "price": 88
+    "price": 117.04
    },
    {
     "size": 3,
-    "price": 130
+    "price": 172.9
    }
   ],
   "inStock": true,
@@ -1400,12 +1400,12 @@
   "type": "combo",
   "brand": "Frigidaire",
   "name": "Frigidaire PWF-1 (FPPWFU01) Water Filter & PAULTRA2 Air Filter Combo Kit",
-  "price": 51.99,
-  "salePrice": 42.24,
+  "price": 59.14,
+  "salePrice": 56.18,
   "packs": [
    {
     "size": 1,
-    "price": 42.24
+    "price": 56.18
    }
   ],
   "inStock": true,
