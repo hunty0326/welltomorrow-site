@@ -49,7 +49,7 @@ button, input, select { font: inherit; }
 .icon-btn { width: 44px; height: 44px; display: grid; place-items: center; color: var(--ink); border-radius: 8px; }
 .icon-btn:hover { background: var(--soft); }
 .nav { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: #fff; }
-.nav ul { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+.nav ul { list-style: none; margin: 0 auto; padding: 0; display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; width: max-content; max-width: 100%; }
 .nav li { flex: none; position: relative; }
 .nav a, .nav button.navlink { display: block; padding: 12px 11px; text-decoration: none; color: var(--ink); font-size: 15px; background: none; border: 0; cursor: pointer; }
 .nav a:hover, .nav button.navlink:hover { color: var(--teal-ink); }
