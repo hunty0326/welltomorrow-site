@@ -10,26 +10,31 @@ let demoData;
 
 async function api(path, qs) {
   const url = `/api/${path}${qs ? "?" + new URLSearchParams(qs) : ""}`;
-  try {
-    const r = await fetch(url, { headers: { accept: "application/json" } });
-    const type = r.headers.get("content-type") || "";
-    // The API answered (deployed site): show its errors, never swap in the saved copy.
-    if (type.includes("json")) {
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const r = await fetch(url, { headers: { accept: "application/json" } });
+      const type = r.headers.get("content-type") || "";
+      const local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+      if (!type.includes("json") && local) return demoApi(path, qs, true); // no API at all (local preview)
+      if (!type.includes("json")) throw new Error("bad gateway " + r.status);
       const body = await r.json();
-      if (!r.ok) throw Object.assign(new Error(body.error || "Something went wrong"), { user: true });
-      return body;
+      if (r.ok) return body;
+      // A bad search is the shopper's to fix; show it.
+      if (r.status < 500) throw Object.assign(new Error(body.error || "Something went wrong"), { user: true });
+    } catch (e) {
+      if (e.user) throw e;
     }
-    throw new Error("no api " + r.status); // no API at all (local preview): use the saved copy
-  } catch (e) {
-    if (e.user) throw e;
-    return demoApi(path, qs);
+    // The database may be waking up after being idle: wait a moment and try once more.
+    if (attempt === 0) await new Promise((res) => setTimeout(res, 1500));
   }
+  // Still no answer: search the copy of the catalog published with the site (same products and prices).
+  return demoApi(path, qs, false);
 }
 
-async function demoApi(path, qs = {}) {
+async function demoApi(path, qs = {}, preview = true) {
+  if (preview) demoMode = true;
   if (!demoData) {
     demoData = await (await fetch("/demo-data.json")).json();
-    demoMode = true;
     showDemoNote();
   }
   if (path === "brands") {
