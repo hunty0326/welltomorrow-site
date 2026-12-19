@@ -38,11 +38,11 @@ const FONTS = `<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">`;
 
-// Google tag (Ads / Analytics) and Search Console, switched on by Netlify environment variables:
+// Google tag: Analytics G-LXFJCXX4VE always on; Ads and Search Console, switched on by Netlify environment variables:
 //   GOOGLE_TAG_ID              e.g. AW-123456789 or G-ABC123 (more than one: comma separated)
 //   GOOGLE_ADS_PURCHASE        e.g. AW-123456789/AbCdEfGh  (the purchase conversion's "send to")
 //   GOOGLE_SITE_VERIFICATION   Search Console HTML-tag code (not needed if verified by DNS)
-const GTAG_IDS = (process.env.GOOGLE_TAG_ID || "").split(",").map((x) => x.trim()).filter((x) => /^(AW|G|GT)-[A-Z0-9-]+$/i.test(x));
+const GTAG_IDS = [...new Set([process.env.GOOGLE_TAG_ID, "G-LXFJCXX4VE"].filter(Boolean).join(",").split(",").map((x) => x.trim()).filter((x) => /^(AW|G|GT)-[A-Z0-9-]+$/i.test(x)))];
 const ADS_PURCHASE = /^AW-\d+\/[\w-]+$/.test(process.env.GOOGLE_ADS_PURCHASE || "") ? process.env.GOOGLE_ADS_PURCHASE : "";
 const SITE_VERIFY = /^[\w-]{10,100}$/.test(process.env.GOOGLE_SITE_VERIFICATION || "") ? process.env.GOOGLE_SITE_VERIFICATION : "";
 const GTAG = (GTAG_IDS.length ? `
