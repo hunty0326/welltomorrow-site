@@ -20,7 +20,7 @@
     <g:mpn>LT500P</g:mpn>
     <g:google_product_category>Home &amp; Garden &gt; Household Appliance Accessories &gt; Refrigerator Accessories</g:google_product_category>
     <g:product_type>Refrigerator Water Filters &gt; LG</g:product_type>
-    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>11.88 CAD</g:price></g:shipping>
+    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>11.88 CAD</g:price><g:min_handling_time>0</g:min_handling_time><g:max_handling_time>1</g:max_handling_time><g:min_transit_time>2</g:min_transit_time><g:max_transit_time>5</g:max_transit_time></g:shipping>
   </item>
   <item>
     <g:id>LT800P</g:id>
@@ -39,7 +39,7 @@
     <g:mpn>LT800P</g:mpn>
     <g:google_product_category>Home &amp; Garden &gt; Household Appliance Accessories &gt; Refrigerator Accessories</g:google_product_category>
     <g:product_type>Refrigerator Water Filters &gt; LG</g:product_type>
-    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>11.88 CAD</g:price></g:shipping>
+    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>11.88 CAD</g:price><g:min_handling_time>0</g:min_handling_time><g:max_handling_time>1</g:max_handling_time><g:min_transit_time>2</g:min_transit_time><g:max_transit_time>5</g:max_transit_time></g:shipping>
   </item>
   <item>
     <g:id>LT700P</g:id>
@@ -58,7 +58,7 @@
     <g:mpn>LT700P</g:mpn>
     <g:google_product_category>Home &amp; Garden &gt; Household Appliance Accessories &gt; Refrigerator Accessories</g:google_product_category>
     <g:product_type>Refrigerator Water Filters &gt; LG</g:product_type>
-    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>11.88 CAD</g:price></g:shipping>
+    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>11.88 CAD</g:price><g:min_handling_time>0</g:min_handling_time><g:max_handling_time>1</g:max_handling_time><g:min_transit_time>2</g:min_transit_time><g:max_transit_time>5</g:max_transit_time></g:shipping>
   </item>
   <item>
     <g:id>LT600P</g:id>
@@ -77,7 +77,7 @@
     <g:mpn>LT600P</g:mpn>
     <g:google_product_category>Home &amp; Garden &gt; Household Appliance Accessories &gt; Refrigerator Accessories</g:google_product_category>
     <g:product_type>Refrigerator Water Filters &gt; LG</g:product_type>
-    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>11.88 CAD</g:price></g:shipping>
+    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>11.88 CAD</g:price><g:min_handling_time>0</g:min_handling_time><g:max_handling_time>1</g:max_handling_time><g:min_transit_time>2</g:min_transit_time><g:max_transit_time>5</g:max_transit_time></g:shipping>
   </item>
   <item>
     <g:id>7042798</g:id>
@@ -95,7 +95,7 @@
     <g:mpn>7042798</g:mpn>
     <g:google_product_category>Home &amp; Garden &gt; Household Appliance Accessories &gt; Refrigerator Accessories</g:google_product_category>
     <g:product_type>Refrigerator Air Filters &gt; Sub-Zero</g:product_type>
-    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>0.00 CAD</g:price></g:shipping>
+    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>0.00 CAD</g:price><g:min_handling_time>0</g:min_handling_time><g:max_handling_time>1</g:max_handling_time><g:min_transit_time>2</g:min_transit_time><g:max_transit_time>5</g:max_transit_time></g:shipping>
   </item>
   <item>
     <g:id>4204490</g:id>
@@ -113,7 +113,7 @@
     <g:mpn>4204490</g:mpn>
     <g:google_product_category>Home &amp; Garden &gt; Household Appliance Accessories &gt; Refrigerator Accessories</g:google_product_category>
     <g:product_type>Refrigerator Water Filters &gt; Sub-Zero</g:product_type>
-    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>0.00 CAD</g:price></g:shipping>
+    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>0.00 CAD</g:price><g:min_handling_time>0</g:min_handling_time><g:max_handling_time>1</g:max_handling_time><g:min_transit_time>2</g:min_transit_time><g:max_transit_time>5</g:max_transit_time></g:shipping>
   </item>
   <item>
     <g:id>4204490-7007067</g:id>
@@ -131,7 +131,7 @@
     <g:mpn>4204490-7007067</g:mpn>
     <g:google_product_category>Home &amp; Garden &gt; Household Appliance Accessories &gt; Refrigerator Accessories</g:google_product_category>
     <g:product_type>Refrigerator Filter Combo Kits &gt; Sub-Zero</g:product_type>
-    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>0.00 CAD</g:price></g:shipping>
+    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>0.00 CAD</g:price><g:min_handling_time>0</g:min_handling_time><g:max_handling_time>1</g:max_handling_time><g:min_transit_time>2</g:min_transit_time><g:max_transit_time>5</g:max_transit_time></g:shipping>
   </item>
   <item>
     <g:id>4204490-7042798</g:id>
@@ -149,7 +149,7 @@
     <g:mpn>4204490-7042798</g:mpn>
     <g:google_product_category>Home &amp; Garden &gt; Household Appliance Accessories &gt; Refrigerator Accessories</g:google_product_category>
     <g:product_type>Refrigerator Filter Combo Kits &gt; Sub-Zero</g:product_type>
-    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>0.00 CAD</g:price></g:shipping>
+    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>0.00 CAD</g:price><g:min_handling_time>0</g:min_handling_time><g:max_handling_time>1</g:max_handling_time><g:min_transit_time>2</g:min_transit_time><g:max_transit_time>5</g:max_transit_time></g:shipping>
   </item>
   <item>
     <g:id>7023812</g:id>
@@ -166,7 +166,7 @@
     <g:mpn>7023812</g:mpn>
     <g:google_product_category>Home &amp; Garden &gt; Household Appliance Accessories &gt; Refrigerator Accessories</g:google_product_category>
     <g:product_type>Refrigerator Water Filters &gt; Sub-Zero</g:product_type>
-    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>0.00 CAD</g:price></g:shipping>
+    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>0.00 CAD</g:price><g:min_handling_time>0</g:min_handling_time><g:max_handling_time>1</g:max_handling_time><g:min_transit_time>2</g:min_transit_time><g:max_transit_time>5</g:max_transit_time></g:shipping>
   </item>
   <item>
     <g:id>7012333-SINGLE</g:id>
@@ -182,7 +182,7 @@
     <g:mpn>7012333-SINGLE</g:mpn>
     <g:google_product_category>Home &amp; Garden &gt; Household Appliance Accessories &gt; Refrigerator Accessories</g:google_product_category>
     <g:product_type>Refrigerator Water Filters &gt; Sub-Zero</g:product_type>
-    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>0.00 CAD</g:price></g:shipping>
+    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>0.00 CAD</g:price><g:min_handling_time>0</g:min_handling_time><g:max_handling_time>1</g:max_handling_time><g:min_transit_time>2</g:min_transit_time><g:max_transit_time>5</g:max_transit_time></g:shipping>
   </item>
   <item>
     <g:id>7007067</g:id>
@@ -200,7 +200,7 @@
     <g:mpn>7007067</g:mpn>
     <g:google_product_category>Home &amp; Garden &gt; Household Appliance Accessories &gt; Refrigerator Accessories</g:google_product_category>
     <g:product_type>Refrigerator Air Filters &gt; Sub-Zero</g:product_type>
-    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>0.00 CAD</g:price></g:shipping>
+    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>0.00 CAD</g:price><g:min_handling_time>0</g:min_handling_time><g:max_handling_time>1</g:max_handling_time><g:min_transit_time>2</g:min_transit_time><g:max_transit_time>5</g:max_transit_time></g:shipping>
   </item>
   <item>
     <g:id>LT120F</g:id>
@@ -219,7 +219,7 @@
     <g:mpn>LT120F</g:mpn>
     <g:google_product_category>Home &amp; Garden &gt; Household Appliance Accessories &gt; Refrigerator Accessories</g:google_product_category>
     <g:product_type>Refrigerator Air Filters &gt; LG</g:product_type>
-    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>11.88 CAD</g:price></g:shipping>
+    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>11.88 CAD</g:price><g:min_handling_time>0</g:min_handling_time><g:max_handling_time>1</g:max_handling_time><g:min_transit_time>2</g:min_transit_time><g:max_transit_time>5</g:max_transit_time></g:shipping>
   </item>
   <item>
     <g:id>XWF</g:id>
@@ -238,7 +238,7 @@
     <g:mpn>XWF</g:mpn>
     <g:google_product_category>Home &amp; Garden &gt; Household Appliance Accessories &gt; Refrigerator Accessories</g:google_product_category>
     <g:product_type>Refrigerator Water Filters &gt; GE</g:product_type>
-    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>0.00 CAD</g:price></g:shipping>
+    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>0.00 CAD</g:price><g:min_handling_time>0</g:min_handling_time><g:max_handling_time>1</g:max_handling_time><g:min_transit_time>2</g:min_transit_time><g:max_transit_time>5</g:max_transit_time></g:shipping>
   </item>
   <item>
     <g:id>RPWFE</g:id>
@@ -257,7 +257,7 @@
     <g:mpn>RPWFE</g:mpn>
     <g:google_product_category>Home &amp; Garden &gt; Household Appliance Accessories &gt; Refrigerator Accessories</g:google_product_category>
     <g:product_type>Refrigerator Water Filters &gt; GE</g:product_type>
-    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>11.88 CAD</g:price></g:shipping>
+    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>11.88 CAD</g:price><g:min_handling_time>0</g:min_handling_time><g:max_handling_time>1</g:max_handling_time><g:min_transit_time>2</g:min_transit_time><g:max_transit_time>5</g:max_transit_time></g:shipping>
   </item>
   <item>
     <g:id>MSWF</g:id>
@@ -276,7 +276,7 @@
     <g:mpn>MSWF</g:mpn>
     <g:google_product_category>Home &amp; Garden &gt; Household Appliance Accessories &gt; Refrigerator Accessories</g:google_product_category>
     <g:product_type>Refrigerator Water Filters &gt; GE</g:product_type>
-    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>11.88 CAD</g:price></g:shipping>
+    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>11.88 CAD</g:price><g:min_handling_time>0</g:min_handling_time><g:max_handling_time>1</g:max_handling_time><g:min_transit_time>2</g:min_transit_time><g:max_transit_time>5</g:max_transit_time></g:shipping>
   </item>
   <item>
     <g:id>MWF</g:id>
@@ -296,7 +296,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>Home &amp; Garden &gt; Household Appliance Accessories &gt; Refrigerator Accessories</g:google_product_category>
     <g:product_type>Refrigerator Water Filters &gt; GE</g:product_type>
-    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>11.88 CAD</g:price></g:shipping>
+    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>11.88 CAD</g:price><g:min_handling_time>0</g:min_handling_time><g:max_handling_time>1</g:max_handling_time><g:min_transit_time>2</g:min_transit_time><g:max_transit_time>5</g:max_transit_time></g:shipping>
   </item>
   <item>
     <g:id>GSWF</g:id>
@@ -315,7 +315,7 @@
     <g:mpn>GSWF</g:mpn>
     <g:google_product_category>Home &amp; Garden &gt; Household Appliance Accessories &gt; Refrigerator Accessories</g:google_product_category>
     <g:product_type>Refrigerator Water Filters &gt; GE</g:product_type>
-    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>11.88 CAD</g:price></g:shipping>
+    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>11.88 CAD</g:price><g:min_handling_time>0</g:min_handling_time><g:max_handling_time>1</g:max_handling_time><g:min_transit_time>2</g:min_transit_time><g:max_transit_time>5</g:max_transit_time></g:shipping>
   </item>
   <item>
     <g:id>WF3CB-OLD</g:id>
@@ -334,7 +334,7 @@
     <g:mpn>WF3CB-OLD</g:mpn>
     <g:google_product_category>Home &amp; Garden &gt; Household Appliance Accessories &gt; Refrigerator Accessories</g:google_product_category>
     <g:product_type>Refrigerator Water Filters &gt; Frigidaire</g:product_type>
-    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>11.88 CAD</g:price></g:shipping>
+    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>11.88 CAD</g:price><g:min_handling_time>0</g:min_handling_time><g:max_handling_time>1</g:max_handling_time><g:min_transit_time>2</g:min_transit_time><g:max_transit_time>5</g:max_transit_time></g:shipping>
   </item>
   <item>
     <g:id>WF3CB</g:id>
@@ -353,7 +353,7 @@
     <g:mpn>WF3CB</g:mpn>
     <g:google_product_category>Home &amp; Garden &gt; Household Appliance Accessories &gt; Refrigerator Accessories</g:google_product_category>
     <g:product_type>Refrigerator Water Filters &gt; Frigidaire</g:product_type>
-    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>11.88 CAD</g:price></g:shipping>
+    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>11.88 CAD</g:price><g:min_handling_time>0</g:min_handling_time><g:max_handling_time>1</g:max_handling_time><g:min_transit_time>2</g:min_transit_time><g:max_transit_time>5</g:max_transit_time></g:shipping>
   </item>
   <item>
     <g:id>WF2CB</g:id>
@@ -372,7 +372,7 @@
     <g:mpn>WF2CB</g:mpn>
     <g:google_product_category>Home &amp; Garden &gt; Household Appliance Accessories &gt; Refrigerator Accessories</g:google_product_category>
     <g:product_type>Refrigerator Water Filters &gt; Frigidaire</g:product_type>
-    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>11.88 CAD</g:price></g:shipping>
+    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>11.88 CAD</g:price><g:min_handling_time>0</g:min_handling_time><g:max_handling_time>1</g:max_handling_time><g:min_transit_time>2</g:min_transit_time><g:max_transit_time>5</g:max_transit_time></g:shipping>
   </item>
   <item>
     <g:id>ULTRAWF</g:id>
@@ -391,7 +391,7 @@
     <g:mpn>ULTRAWF</g:mpn>
     <g:google_product_category>Home &amp; Garden &gt; Household Appliance Accessories &gt; Refrigerator Accessories</g:google_product_category>
     <g:product_type>Refrigerator Water Filters &gt; Frigidaire</g:product_type>
-    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>11.88 CAD</g:price></g:shipping>
+    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>11.88 CAD</g:price><g:min_handling_time>0</g:min_handling_time><g:max_handling_time>1</g:max_handling_time><g:min_transit_time>2</g:min_transit_time><g:max_transit_time>5</g:max_transit_time></g:shipping>
   </item>
   <item>
     <g:id>ULTRAWF-OLD</g:id>
@@ -410,7 +410,7 @@
     <g:mpn>ULTRAWF-OLD</g:mpn>
     <g:google_product_category>Home &amp; Garden &gt; Household Appliance Accessories &gt; Refrigerator Accessories</g:google_product_category>
     <g:product_type>Refrigerator Water Filters &gt; Frigidaire</g:product_type>
-    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>11.88 CAD</g:price></g:shipping>
+    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>11.88 CAD</g:price><g:min_handling_time>0</g:min_handling_time><g:max_handling_time>1</g:max_handling_time><g:min_transit_time>2</g:min_transit_time><g:max_transit_time>5</g:max_transit_time></g:shipping>
   </item>
   <item>
     <g:id>PAULTRA2</g:id>
@@ -429,7 +429,7 @@
     <g:mpn>PAULTRA2</g:mpn>
     <g:google_product_category>Home &amp; Garden &gt; Household Appliance Accessories &gt; Refrigerator Accessories</g:google_product_category>
     <g:product_type>Refrigerator Air Filters &gt; Frigidaire</g:product_type>
-    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>11.88 CAD</g:price></g:shipping>
+    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>11.88 CAD</g:price><g:min_handling_time>0</g:min_handling_time><g:max_handling_time>1</g:max_handling_time><g:min_transit_time>2</g:min_transit_time><g:max_transit_time>5</g:max_transit_time></g:shipping>
   </item>
   <item>
     <g:id>PAULTRA</g:id>
@@ -446,7 +446,7 @@
     <g:mpn>PAULTRA</g:mpn>
     <g:google_product_category>Home &amp; Garden &gt; Household Appliance Accessories &gt; Refrigerator Accessories</g:google_product_category>
     <g:product_type>Refrigerator Air Filters &gt; Frigidaire</g:product_type>
-    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>11.88 CAD</g:price></g:shipping>
+    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>11.88 CAD</g:price><g:min_handling_time>0</g:min_handling_time><g:max_handling_time>1</g:max_handling_time><g:min_transit_time>2</g:min_transit_time><g:max_transit_time>5</g:max_transit_time></g:shipping>
   </item>
   <item>
     <g:id>FRPFUAF1</g:id>
@@ -464,7 +464,7 @@
     <g:mpn>FRPFUAF1</g:mpn>
     <g:google_product_category>Home &amp; Garden &gt; Household Appliance Accessories &gt; Refrigerator Accessories</g:google_product_category>
     <g:product_type>Refrigerator Air Filters &gt; Frigidaire</g:product_type>
-    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>11.88 CAD</g:price></g:shipping>
+    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>11.88 CAD</g:price><g:min_handling_time>0</g:min_handling_time><g:max_handling_time>1</g:max_handling_time><g:min_transit_time>2</g:min_transit_time><g:max_transit_time>5</g:max_transit_time></g:shipping>
   </item>
   <item>
     <g:id>EPTWFU01</g:id>
@@ -482,7 +482,7 @@
     <g:mpn>EPTWFU01</g:mpn>
     <g:google_product_category>Home &amp; Garden &gt; Household Appliance Accessories &gt; Refrigerator Accessories</g:google_product_category>
     <g:product_type>Refrigerator Water Filters &gt; Frigidaire</g:product_type>
-    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>11.88 CAD</g:price></g:shipping>
+    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>11.88 CAD</g:price><g:min_handling_time>0</g:min_handling_time><g:max_handling_time>1</g:max_handling_time><g:min_transit_time>2</g:min_transit_time><g:max_transit_time>5</g:max_transit_time></g:shipping>
   </item>
   <item>
     <g:id>00740560</g:id>
@@ -499,7 +499,7 @@
     <g:mpn>00740560</g:mpn>
     <g:google_product_category>Home &amp; Garden &gt; Household Appliance Accessories &gt; Refrigerator Accessories</g:google_product_category>
     <g:product_type>Refrigerator Water Filters &gt; Bosch</g:product_type>
-    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>11.88 CAD</g:price></g:shipping>
+    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>11.88 CAD</g:price><g:min_handling_time>0</g:min_handling_time><g:max_handling_time>1</g:max_handling_time><g:min_transit_time>2</g:min_transit_time><g:max_transit_time>5</g:max_transit_time></g:shipping>
   </item>
   <item>
     <g:id>REPLFLTR10</g:id>
@@ -517,7 +517,7 @@
     <g:mpn>REPLFLTR10</g:mpn>
     <g:google_product_category>Home &amp; Garden &gt; Household Appliance Accessories &gt; Refrigerator Accessories</g:google_product_category>
     <g:product_type>Refrigerator Water Filters &gt; Bosch</g:product_type>
-    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>11.88 CAD</g:price></g:shipping>
+    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>11.88 CAD</g:price><g:min_handling_time>0</g:min_handling_time><g:max_handling_time>1</g:max_handling_time><g:min_transit_time>2</g:min_transit_time><g:max_transit_time>5</g:max_transit_time></g:shipping>
   </item>
   <item>
     <g:id>46-9690</g:id>
@@ -536,7 +536,7 @@
     <g:mpn>46-9690</g:mpn>
     <g:google_product_category>Home &amp; Garden &gt; Household Appliance Accessories &gt; Refrigerator Accessories</g:google_product_category>
     <g:product_type>Refrigerator Water Filters &gt; Kenmore</g:product_type>
-    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>11.88 CAD</g:price></g:shipping>
+    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>11.88 CAD</g:price><g:min_handling_time>0</g:min_handling_time><g:max_handling_time>1</g:max_handling_time><g:min_transit_time>2</g:min_transit_time><g:max_transit_time>5</g:max_transit_time></g:shipping>
   </item>
   <item>
     <g:id>46-9915</g:id>
@@ -554,7 +554,7 @@
     <g:mpn>46-9915</g:mpn>
     <g:google_product_category>Home &amp; Garden &gt; Household Appliance Accessories &gt; Refrigerator Accessories</g:google_product_category>
     <g:product_type>Refrigerator Water Filters &gt; Kenmore</g:product_type>
-    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>0.00 CAD</g:price></g:shipping>
+    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>0.00 CAD</g:price><g:min_handling_time>0</g:min_handling_time><g:max_handling_time>1</g:max_handling_time><g:min_transit_time>2</g:min_transit_time><g:max_transit_time>5</g:max_transit_time></g:shipping>
   </item>
   <item>
     <g:id>46-9980</g:id>
@@ -573,7 +573,7 @@
     <g:mpn>46-9980</g:mpn>
     <g:google_product_category>Home &amp; Garden &gt; Household Appliance Accessories &gt; Refrigerator Accessories</g:google_product_category>
     <g:product_type>Refrigerator Water Filters &gt; Kenmore</g:product_type>
-    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>11.88 CAD</g:price></g:shipping>
+    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>11.88 CAD</g:price><g:min_handling_time>0</g:min_handling_time><g:max_handling_time>1</g:max_handling_time><g:min_transit_time>2</g:min_transit_time><g:max_transit_time>5</g:max_transit_time></g:shipping>
   </item>
   <item>
     <g:id>46-9490</g:id>
@@ -592,7 +592,7 @@
     <g:mpn>46-9490</g:mpn>
     <g:google_product_category>Home &amp; Garden &gt; Household Appliance Accessories &gt; Refrigerator Accessories</g:google_product_category>
     <g:product_type>Refrigerator Water Filters &gt; Kenmore</g:product_type>
-    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>11.88 CAD</g:price></g:shipping>
+    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>11.88 CAD</g:price><g:min_handling_time>0</g:min_handling_time><g:max_handling_time>1</g:max_handling_time><g:min_transit_time>2</g:min_transit_time><g:max_transit_time>5</g:max_transit_time></g:shipping>
   </item>
   <item>
     <g:id>46-9918</g:id>
@@ -610,7 +610,7 @@
     <g:multipack>3</g:multipack>
     <g:google_product_category>Home &amp; Garden &gt; Household Appliance Accessories &gt; Refrigerator Accessories</g:google_product_category>
     <g:product_type>Refrigerator Air Filters &gt; Kenmore</g:product_type>
-    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>0.00 CAD</g:price></g:shipping>
+    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>0.00 CAD</g:price><g:min_handling_time>0</g:min_handling_time><g:max_handling_time>1</g:max_handling_time><g:min_transit_time>2</g:min_transit_time><g:max_transit_time>5</g:max_transit_time></g:shipping>
   </item>
   <item>
     <g:id>46-9999</g:id>
@@ -629,7 +629,7 @@
     <g:mpn>46-9999</g:mpn>
     <g:google_product_category>Home &amp; Garden &gt; Household Appliance Accessories &gt; Refrigerator Accessories</g:google_product_category>
     <g:product_type>Refrigerator Water Filters &gt; Kenmore</g:product_type>
-    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>11.88 CAD</g:price></g:shipping>
+    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>11.88 CAD</g:price><g:min_handling_time>0</g:min_handling_time><g:max_handling_time>1</g:max_handling_time><g:min_transit_time>2</g:min_transit_time><g:max_transit_time>5</g:max_transit_time></g:shipping>
   </item>
   <item>
     <g:id>46-9990</g:id>
@@ -648,7 +648,7 @@
     <g:mpn>46-9990</g:mpn>
     <g:google_product_category>Home &amp; Garden &gt; Household Appliance Accessories &gt; Refrigerator Accessories</g:google_product_category>
     <g:product_type>Refrigerator Water Filters &gt; Kenmore</g:product_type>
-    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>0.00 CAD</g:price></g:shipping>
+    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>0.00 CAD</g:price><g:min_handling_time>0</g:min_handling_time><g:max_handling_time>1</g:max_handling_time><g:min_transit_time>2</g:min_transit_time><g:max_transit_time>5</g:max_transit_time></g:shipping>
   </item>
   <item>
     <g:id>46-9911</g:id>
@@ -667,7 +667,7 @@
     <g:mpn>46-9911</g:mpn>
     <g:google_product_category>Home &amp; Garden &gt; Household Appliance Accessories &gt; Refrigerator Accessories</g:google_product_category>
     <g:product_type>Refrigerator Water Filters &gt; Kenmore</g:product_type>
-    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>11.88 CAD</g:price></g:shipping>
+    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>11.88 CAD</g:price><g:min_handling_time>0</g:min_handling_time><g:max_handling_time>1</g:max_handling_time><g:min_transit_time>2</g:min_transit_time><g:max_transit_time>5</g:max_transit_time></g:shipping>
   </item>
   <item>
     <g:id>46-9890</g:id>
@@ -686,7 +686,7 @@
     <g:mpn>46-9890</g:mpn>
     <g:google_product_category>Home &amp; Garden &gt; Household Appliance Accessories &gt; Refrigerator Accessories</g:google_product_category>
     <g:product_type>Refrigerator Water Filters &gt; Kenmore</g:product_type>
-    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>11.88 CAD</g:price></g:shipping>
+    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>11.88 CAD</g:price><g:min_handling_time>0</g:min_handling_time><g:max_handling_time>1</g:max_handling_time><g:min_transit_time>2</g:min_transit_time><g:max_transit_time>5</g:max_transit_time></g:shipping>
   </item>
   <item>
     <g:id>46-9084</g:id>
@@ -705,7 +705,7 @@
     <g:mpn>46-9084</g:mpn>
     <g:google_product_category>Home &amp; Garden &gt; Household Appliance Accessories &gt; Refrigerator Accessories</g:google_product_category>
     <g:product_type>Refrigerator Water Filters &gt; Kenmore</g:product_type>
-    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>11.88 CAD</g:price></g:shipping>
+    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>11.88 CAD</g:price><g:min_handling_time>0</g:min_handling_time><g:max_handling_time>1</g:max_handling_time><g:min_transit_time>2</g:min_transit_time><g:max_transit_time>5</g:max_transit_time></g:shipping>
   </item>
   <item>
     <g:id>46-9083</g:id>
@@ -724,7 +724,7 @@
     <g:mpn>46-9083</g:mpn>
     <g:google_product_category>Home &amp; Garden &gt; Household Appliance Accessories &gt; Refrigerator Accessories</g:google_product_category>
     <g:product_type>Refrigerator Water Filters &gt; Kenmore</g:product_type>
-    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>11.88 CAD</g:price></g:shipping>
+    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>11.88 CAD</g:price><g:min_handling_time>0</g:min_handling_time><g:max_handling_time>1</g:max_handling_time><g:min_transit_time>2</g:min_transit_time><g:max_transit_time>5</g:max_transit_time></g:shipping>
   </item>
   <item>
     <g:id>46-9082</g:id>
@@ -743,7 +743,7 @@
     <g:mpn>46-9082</g:mpn>
     <g:google_product_category>Home &amp; Garden &gt; Household Appliance Accessories &gt; Refrigerator Accessories</g:google_product_category>
     <g:product_type>Refrigerator Water Filters &gt; Kenmore</g:product_type>
-    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>11.88 CAD</g:price></g:shipping>
+    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>11.88 CAD</g:price><g:min_handling_time>0</g:min_handling_time><g:max_handling_time>1</g:max_handling_time><g:min_transit_time>2</g:min_transit_time><g:max_transit_time>5</g:max_transit_time></g:shipping>
   </item>
   <item>
     <g:id>BORPLFTR55</g:id>
@@ -761,7 +761,7 @@
     <g:mpn>BORPLFTR55</g:mpn>
     <g:google_product_category>Home &amp; Garden &gt; Household Appliance Accessories &gt; Refrigerator Accessories</g:google_product_category>
     <g:product_type>Refrigerator Water Filters &gt; Bosch</g:product_type>
-    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>11.88 CAD</g:price></g:shipping>
+    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>11.88 CAD</g:price><g:min_handling_time>0</g:min_handling_time><g:max_handling_time>1</g:max_handling_time><g:min_transit_time>2</g:min_transit_time><g:max_transit_time>5</g:max_transit_time></g:shipping>
   </item>
   <item>
     <g:id>46-9081</g:id>
@@ -780,7 +780,7 @@
     <g:mpn>46-9081</g:mpn>
     <g:google_product_category>Home &amp; Garden &gt; Household Appliance Accessories &gt; Refrigerator Accessories</g:google_product_category>
     <g:product_type>Refrigerator Water Filters &gt; Kenmore</g:product_type>
-    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>11.88 CAD</g:price></g:shipping>
+    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>11.88 CAD</g:price><g:min_handling_time>0</g:min_handling_time><g:max_handling_time>1</g:max_handling_time><g:min_transit_time>2</g:min_transit_time><g:max_transit_time>5</g:max_transit_time></g:shipping>
   </item>
   <item>
     <g:id>46-9085</g:id>
@@ -798,7 +798,7 @@
     <g:mpn>46-9085</g:mpn>
     <g:google_product_category>Home &amp; Garden &gt; Household Appliance Accessories &gt; Refrigerator Accessories</g:google_product_category>
     <g:product_type>Refrigerator Water Filters &gt; Kenmore</g:product_type>
-    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>11.88 CAD</g:price></g:shipping>
+    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>11.88 CAD</g:price><g:min_handling_time>0</g:min_handling_time><g:max_handling_time>1</g:max_handling_time><g:min_transit_time>2</g:min_transit_time><g:max_transit_time>5</g:max_transit_time></g:shipping>
   </item>
   <item>
     <g:id>46-9130</g:id>
@@ -817,7 +817,7 @@
     <g:mpn>46-9130</g:mpn>
     <g:google_product_category>Home &amp; Garden &gt; Household Appliance Accessories &gt; Refrigerator Accessories</g:google_product_category>
     <g:product_type>Refrigerator Water Filters &gt; Kenmore</g:product_type>
-    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>0.00 CAD</g:price></g:shipping>
+    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>0.00 CAD</g:price><g:min_handling_time>0</g:min_handling_time><g:max_handling_time>1</g:max_handling_time><g:min_transit_time>2</g:min_transit_time><g:max_transit_time>5</g:max_transit_time></g:shipping>
   </item>
   <item>
     <g:id>7440000</g:id>
@@ -836,7 +836,7 @@
     <g:mpn>7440000</g:mpn>
     <g:google_product_category>Home &amp; Garden &gt; Household Appliance Accessories &gt; Refrigerator Accessories</g:google_product_category>
     <g:product_type>Refrigerator Water Filters &gt; Liebherr</g:product_type>
-    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>0.00 CAD</g:price></g:shipping>
+    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>0.00 CAD</g:price><g:min_handling_time>0</g:min_handling_time><g:max_handling_time>1</g:max_handling_time><g:min_transit_time>2</g:min_transit_time><g:max_transit_time>5</g:max_transit_time></g:shipping>
   </item>
   <item>
     <g:id>7012333</g:id>
@@ -855,7 +855,7 @@
     <g:mpn>7012333</g:mpn>
     <g:google_product_category>Home &amp; Garden &gt; Household Appliance Accessories &gt; Refrigerator Accessories</g:google_product_category>
     <g:product_type>Refrigerator Water Filters &gt; Sub-Zero</g:product_type>
-    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>0.00 CAD</g:price></g:shipping>
+    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>0.00 CAD</g:price><g:min_handling_time>0</g:min_handling_time><g:max_handling_time>1</g:max_handling_time><g:min_transit_time>2</g:min_transit_time><g:max_transit_time>5</g:max_transit_time></g:shipping>
   </item>
   <item>
     <g:id>FPPWFU01-PAULTRA2</g:id>
@@ -873,7 +873,7 @@
     <g:mpn>FPPWFU01-PAULTRA2</g:mpn>
     <g:google_product_category>Home &amp; Garden &gt; Household Appliance Accessories &gt; Refrigerator Accessories</g:google_product_category>
     <g:product_type>Refrigerator Filter Combo Kits &gt; Frigidaire</g:product_type>
-    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>0.00 CAD</g:price></g:shipping>
+    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>0.00 CAD</g:price><g:min_handling_time>0</g:min_handling_time><g:max_handling_time>1</g:max_handling_time><g:min_transit_time>2</g:min_transit_time><g:max_transit_time>5</g:max_transit_time></g:shipping>
   </item>
 </channel>
 </rss>

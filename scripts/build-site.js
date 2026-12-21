@@ -50,6 +50,18 @@ const GTAG = (GTAG_IDS.length ? `
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());${GTAG_IDS.map((id) => `gtag("config",${JSON.stringify(id)});`).join("")}window.WT_ADS=${JSON.stringify({ purchase: ADS_PURCHASE })};</script>` : "")
   + (SITE_VERIFY ? `\n<meta name="google-site-verification" content="${SITE_VERIFY}">` : "");
 
+// Shipping and returns for Google merchant listings (must match /shipping.html and /returns.html)
+const SHIPPING_LD = (rate) => ({ "@type": "OfferShippingDetails",
+  shippingRate: { "@type": "MonetaryAmount", value: rate.toFixed(2), currency: STORE.currency },
+  shippingDestination: { "@type": "DefinedRegion", addressCountry: "CA" },
+  deliveryTime: { "@type": "ShippingDeliveryTime",
+    handlingTime: { "@type": "QuantitativeValue", minValue: 0, maxValue: 1, unitCode: "DAY" },
+    transitTime: { "@type": "QuantitativeValue", minValue: 2, maxValue: 5, unitCode: "DAY" } } });
+const RETURN_LD = { "@type": "MerchantReturnPolicy", applicableCountry: "CA",
+  returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow", merchantReturnDays: 30,
+  returnMethod: "https://schema.org/ReturnByMail", returnFees: "https://schema.org/ReturnFeesCustomerResponsibility",
+  restockingFee: 20, merchantReturnLink: SITE + "/returns.html" };
+
 function seoTags({ title, description, url, image, type = "website", robots }) {
   return `${GTAG}<link rel="canonical" href="${esc(SITE + url)}">
 <meta property="og:site_name" content="${esc(STORE.name)}">
@@ -154,9 +166,7 @@ function productPage(f) {
     ...(f.upc ? { gtin12: f.upc.replace(/^0(?=\d{12}$)/, "") } : {}),
     ...(offerPrice != null ? { offers: {
       "@type": "Offer", url: amazon ? f.productUrl : SITE + url, priceCurrency: STORE.currency,
-      ...(amazon ? {} : { shippingDetails: { "@type": "OfferShippingDetails",
-        shippingRate: { "@type": "MonetaryAmount", value: shipRate.toFixed(2), currency: STORE.currency },
-        shippingDestination: { "@type": "DefinedRegion", addressCountry: "CA" } } }),
+      ...(amazon ? {} : { shippingDetails: SHIPPING_LD(shipRate), hasMerchantReturnPolicy: RETURN_LD }),
       price: offerPrice.toFixed(2), availability: f.inStock ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
       itemCondition: "https://schema.org/NewCondition", seller: { "@type": "Organization", name: amazon ? "Amazon.ca" : STORE.name } } } : {}),
   };
@@ -236,7 +246,7 @@ function productPage(f) {
 }
 </script>`;
   return page({ title, description: desc, url, image: gallery[0], type: "product", current: f.type,
-    head: PRODUCT_CSS + "\n" + ld(product) + "\n" + ld(crumbsLD(trail)), body, scripts });
+    head: PRODUCT_CSS + "\n" + (product.offers ? ld(product) + "\n" : "") + ld(crumbsLD(trail)), body, scripts });
 }
 
 // ---------- Listing pages (category / brand) ----------
@@ -344,6 +354,8 @@ write("shipping.html", page({ title: `Shipping, returns and privacy | ${STORE.na
     <p>We ship to addresses in Canada.</p>
     <h2>Shipping cost</h2>
     <p>Shipping is a flat ${money(STORE.shippingFlat)} per order. Orders of ${freeOver} or more (before tax) ship free.</p>
+    <h2>Delivery time</h2>
+    <p>Orders ship the same or next business day. Delivery within Canada usually takes 2 to 5 business days after that.</p>
     <h2>Prices and tax</h2>
     <p>All prices are in Canadian dollars. GST, HST or PST for your province is worked out and added at checkout.</p>
     <h2>Payment</h2>
@@ -422,7 +434,7 @@ urls.push(["/returns.html", "0.3"]);
     <g:mpn>${x(f.partNumber)}</g:mpn>${gtin ? `\n    <g:gtin>${gtin}</g:gtin>` : compatible ? "\n    <g:identifier_exists>no</g:identifier_exists>" : ""}${first.size > 1 ? `\n    <g:multipack>${first.size}</g:multipack>` : ""}
     <g:google_product_category>Home &amp; Garden &gt; Household Appliance Accessories &gt; Refrigerator Accessories</g:google_product_category>
     <g:product_type>${x(typeName[f.type] || "Filters")} &gt; ${x(f.brand || "")}</g:product_type>
-    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>${cad(first.price >= STORE.freeShippingOver ? 0 : STORE.shippingFlat)}</g:price></g:shipping>
+    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>${cad(first.price >= STORE.freeShippingOver ? 0 : STORE.shippingFlat)}</g:price><g:min_handling_time>0</g:min_handling_time><g:max_handling_time>1</g:max_handling_time><g:min_transit_time>2</g:min_transit_time><g:max_transit_time>5</g:max_transit_time></g:shipping>
   </item>`;
   });
   write("google-feed.xml", `<?xml version="1.0" encoding="UTF-8"?>
